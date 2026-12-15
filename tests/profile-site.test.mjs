@@ -488,7 +488,7 @@ test("the public nexus uses focused pages while preserving the complete ecosyste
   assert.match(byName.get("people.html"), /href="https:\/\/github\.com\/RIAEvangelist"/);
   assert.match(byName.get("people.html"), /href="https:\/\/riaevangelist\.github\.io\/RIAEvangelist\/"/);
   assert.match(byName.get("people.html"), /href="https:\/\/www\.linkedin\.com\/in\/turtlesallthewaydown\/"/);
-  assert.match(byName.get("zen-sentry.html"), /href="https:\/\/thewizardnexus\.github\.io\/Zen-Sentry-Foundation\/"/);
+  assert.match(byName.get("zen-sentry.html"), /href="https:\/\/zsf\.thewizardnexus\.com\/"/);
   assert.match(byName.get("zen-sentry.html"), /href="https:\/\/github\.com\/TheWizardNexus\/Zen-Sentry-Foundation"/);
   assert.match(byName.get("technology.html"), /Each project explains its purpose and current stage/);
   assert.match(byName.get("technology.html"), /Guide &amp; evaluate/);
@@ -551,7 +551,7 @@ test("the public nexus uses focused pages while preserving the complete ecosyste
     assert.match(html, /class="footer-linkedin" href="https:\/\/www\.linkedin\.com\/company\/the-wizard-nexus\/" aria-label="TWiN on LinkedIn"/);
     const footerNav = html.match(/<nav aria-label="Footer navigation">([\s\S]*?)<\/nav>/)?.[1] || "";
     const footerHrefs = [...footerNav.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map((match) => match[1]);
-    assert.deepEqual(footerHrefs, ["index.html", "people.html", "contact.html", "practice.html", "philosophy.html", "trust.html", "technology.html", "ecosystem.html", "code.html", "signal.html", "linkedin-signal.html", "work.html", "service-strategy.html", "service-programs.html", "service-policy.html", "service-precrisis.html", "service-private-ai.html", "service-military-ai.html", "service-cyber.html", "zen-sentry.html", "https://thewizardnexus.github.io/Zen-Sentry-Foundation/"]);
+    assert.deepEqual(footerHrefs, ["index.html", "people.html", "contact.html", "practice.html", "philosophy.html", "trust.html", "technology.html", "ecosystem.html", "code.html", "signal.html", "linkedin-signal.html", "work.html", "service-strategy.html", "service-programs.html", "service-policy.html", "service-precrisis.html", "service-private-ai.html", "service-military-ai.html", "service-cyber.html", "zen-sentry.html", "https://zsf.thewizardnexus.com/"]);
     assert.doesNotMatch(html, /class="page-code"/);
     assert.match(html, /wizard-nexus-favicon-32\.png(?:\?v=\d{8}[a-z0-9-]*)?"/);
     assert.match(html, /wizard-nexus-favicon-16\.png(?:\?v=\d{8}[a-z0-9-]*)?"/);
@@ -567,10 +567,10 @@ test("the public nexus uses focused pages while preserving the complete ecosyste
       "technology.html",
       "work.html",
       "people.html",
-      "https://thewizardnexus.github.io/Zen-Sentry-Foundation/",
+      "https://zsf.thewizardnexus.com/",
       "contact.html",
     ]);
-    assert.match(primaryNav, /class="nav-external" href="https:\/\/thewizardnexus\.github\.io\/Zen-Sentry-Foundation\/">Zen Sentry ↗<\/a>/);
+    assert.match(primaryNav, /class="nav-external" href="https:\/\/zsf\.thewizardnexus\.com\/">Zen Sentry ↗<\/a>/);
     assert.match(primaryNav, /class="nav-cta nav-contact" href="contact\.html">Contact/);
     assert.doesNotMatch(primaryNav, /nav-philosophy|>Philosophy\b/);
   }
@@ -615,7 +615,7 @@ test("every focused page has canonical metadata and every internal HTML route re
     read("sitemap.xml"),
     read(".github/workflows/profile-site.yml"),
   ]);
-  const canonicalRoot = "https://thewizardnexus.github.io/TheWizardNexus.com/";
+  const canonicalRoot = "https://thewizardnexus.com/";
 
   for (const [index, html] of pages.entries()) {
     const pageName = pageNames[index];
@@ -625,11 +625,11 @@ test("every focused page has canonical metadata and every internal HTML route re
     assert.equal([...html.matchAll(/<h1\b/g)].length, 1, `${pageName} should contain one primary heading`);
     assert.match(html, new RegExp(`<link rel="canonical" href="${canonical}"`));
     assert.match(html, new RegExp(`<meta property="og:url" content="${canonical}"`));
-    assert.match(html, /<meta property="og:image" content="https:\/\/thewizardnexus\.github\.io\/TheWizardNexus\.com\/assets\/wizard-nexus-social-preview-original\.png\?v=\d{8}[a-z0-9-]*">/);
+    assert.match(html, /<meta property="og:image" content="https:\/\/thewizardnexus\.com\/assets\/wizard-nexus-social-preview-original\.png\?v=\d{8}[a-z0-9-]*">/);
     assert.match(html, /<meta property="og:image:type" content="image\/png">/);
     assert.match(html, /<meta property="og:image:width" content="1200">/);
     assert.match(html, /<meta property="og:image:height" content="630">/);
-    assert.match(html, /<meta name="twitter:image" content="https:\/\/thewizardnexus\.github\.io\/TheWizardNexus\.com\/assets\/wizard-nexus-social-preview-original\.png\?v=\d{8}[a-z0-9-]*">/);
+    assert.match(html, /<meta name="twitter:image" content="https:\/\/thewizardnexus\.com\/assets\/wizard-nexus-social-preview-original\.png\?v=\d{8}[a-z0-9-]*">/);
     assert.doesNotMatch(html, /wizard-nexus-social-preview-metal/);
     assert.match(html, /<meta name="twitter:title" content="[^"]+">/);
     assert.match(html, /<meta name="twitter:description" content="[^"]+">/);
@@ -686,7 +686,8 @@ test("the homepage is a concise, consistently linked orientation to the public w
   const pathways = home.match(/<div class="home-pathway-grid">([\s\S]*?)<\/section>/)?.[1] || "";
   for (const page of ["technology.html", "practice.html", "work.html"]) assert.ok(pathways.includes(`href="${page}"`));
   assert.doesNotMatch(home, /class="team-preview-portraits"|class="portfolio-project-links"|id="project-grid"/);
-  assert.match(home, /The Wizard Nexus \(TWiN\)/);
+  assert.match(home, /The Wizard Nexus(?: LLC)? \(TWiN\)/);
+  assert.match(home, /class="home-products"[\s\S]*PreCrisis AI[\s\S]*DBOPFS 1\.0\.0/);
   assert.match(home, /class="home-zsf-feature"[\s\S]*assets\/zen-sentry-logo\.jpg/);
   assert.ok(home.indexOf('class="home-zsf-feature"') < home.indexOf('practice-dojo home-dojo'));
 

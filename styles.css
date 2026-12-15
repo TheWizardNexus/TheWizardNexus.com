@@ -2196,6 +2196,101 @@ body .page-hero:not(.service-hero):not(.contact-hero) {
     background: radial-gradient(ellipse at 75% 40%, color-mix(in srgb, var(--teal) 5%, transparent), transparent 70%);
 }
 
+/* Flagship Products Showcase & Licensing Band */
+.home-products,
+.tech-product-models {
+    width: var(--shell);
+    margin: 0 auto;
+}
+.home-products {
+    padding: var(--section-space-tight) 0;
+    border-top: 1px solid var(--line);
+}
+.home-product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.15rem;
+    margin-top: 1.75rem;
+}
+.home-product-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    padding: 1.35rem;
+    border: 1px solid var(--line-strong);
+    border-top: 3px solid var(--teal);
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, var(--panel-strong), var(--panel));
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--teal) 30%, transparent), 0 8px 28px var(--shadow-color);
+}
+.home-product-card.featured {
+    border-top-width: 4px;
+    border-color: color-mix(in srgb, var(--teal) 55%, var(--line-strong));
+}
+.product-kicker {
+    color: var(--teal);
+    font: 700 0.875rem/1.35 var(--mono);
+    letter-spacing: 0.06em;
+}
+.home-product-card h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    line-height: 1.2;
+}
+.home-product-card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.55;
+}
+.home-product-card .text-link {
+    margin-top: auto;
+    padding-top: 0.5rem;
+    font-size: 0.95rem;
+}
+.tech-product-models {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+.tech-product-models article {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 1.25rem;
+    border: 1px solid var(--line-strong);
+    border-top: 3px solid var(--teal);
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, var(--panel-strong), var(--panel));
+}
+.tech-product-models span {
+    color: var(--teal);
+    font: 700 0.875rem/1.35 var(--mono);
+    letter-spacing: 0.06em;
+}
+.tech-product-models strong {
+    font-size: 1.1rem;
+    line-height: 1.25;
+}
+.tech-product-models p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+@media (max-width: 72rem) {
+    .home-product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (max-width: 58rem) {
+    .home-product-grid,
+    .tech-product-models {
+        grid-template-columns: 1fr;
+    }
+}
+
 body .button-primary,
 body .page-hero:not(.service-hero):not(.contact-hero) .page-hero-aside a {
     border-color: var(--teal);
