@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-14T07:01:15.187Z",
+  "generatedAt": "2026-12-15T00:00:45.098Z",
   "source": {
     "profile": "https://api.github.com/users/TheWizardNexus",
     "repositories": "https://api.github.com/users/TheWizardNexus/repos?per_page=100&type=owner"
@@ -187,7 +187,7 @@
       "description": "Veteran-owned and operated Texas 501(c)(3) nonprofit advancing earlier support, trusted connection, and responsible technology.",
       "explanation": "Veteran-owned and operated Texas 501(c)(3) nonprofit advancing earlier support, trusted connection, and responsible technology.",
       "url": "https://github.com/TheWizardNexus/Zen-Sentry-Foundation",
-      "homepage": "https://zsf.thewizardnexus.com/",
+      "homepage": "https://thewizardnexus.github.io/Zen-Sentry-Foundation/",
       "language": "HTML",
       "stars": 0,
       "forks": 0,
