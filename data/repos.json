@@ -25,9 +25,9 @@
     {
       "name": "bridge",
       "fullName": "TheWizardNexus/bridge",
-      "explanation": "Bridge is a public Python project in the TWiN ecosystem; its repository does not yet publish a one-line summary.",
+      "explanation": "Universal local Manifest V3 browser bridge connecting TWiN and Roshi desktop MCPs into signed-in browser profiles with a Domain Blocklist and transparent tab indicators.",
       "url": "https://github.com/TheWizardNexus/bridge",
-      "homepage": null,
+      "homepage": "https://bridge.thewizardnexus.com/",
       "language": "Python",
       "stars": 0,
       "forks": 0,

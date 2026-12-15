@@ -118,6 +118,25 @@
       "accent": "green"
     },
     {
+      "slug": "twin-bridge",
+      "name": "TWiN's Bridge",
+      "category": "Browser bridge",
+      "pathway": "build",
+      "relationship": "Connects local AI tools to signed-in browser profiles",
+      "stage": "Live · Chrome Web Store",
+      "maturity": "Live",
+      "deployment": "Chrome Web Store",
+      "description": "Universal local Manifest V3 browser bridge connecting TWiN and Roshi desktop MCPs directly into signed-in Chrome, Edge, Brave, and Firefox profiles with a Domain Blocklist and transparent tab indicators.",
+      "url": "https://bridge.thewizardnexus.com/",
+      "storeUrl": "https://chromewebstore.google.com/detail/twins-bridge/gmpmdmlkfahikkbffkclhcfnklmmgahe",
+      "repositoryUrl": "https://github.com/TheWizardNexus/bridge",
+      "image": "assets/twins-bridge-banner.png",
+      "sourceStatus": "Public repository",
+      "sourceBoundary": "Public repository",
+      "featured": true,
+      "accent": "cyan"
+    },
+    {
       "slug": "spellwire",
       "name": "SpellWire",
       "category": "Auditable communications",

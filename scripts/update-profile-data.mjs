@@ -24,6 +24,7 @@ const PERIODS = [
 const curatedHomepages = new Map([
   ["Astrolabe", "https://thewizardnexus.github.io/Astrolabe/"],
   ["arcane-os-sdk", "https://thewizardnexus.github.io/arcane-os-sdk/"],
+  ["bridge", "https://bridge.thewizardnexus.com/"],
   ["DBOPFS", "https://thewizardnexus.github.io/DBOPFS/"],
   ["DBOPFS-Studio", "https://thewizardnexus.github.io/DBOPFS-Studio/"],
   ["TheWizardNexus", "https://thewizardnexus.github.io/TheWizardNexus/"],
@@ -32,6 +33,7 @@ const curatedHomepages = new Map([
 const curatedDescriptions = new Map([
   ["Astrolabe", "An interactive map that makes the TWiN ecosystem understandable and navigable across systems, programs, people, evidence, and hosts."],
   ["arcane-os-sdk", "A standalone SDK and CLI for building, testing, packaging, and managing Arcane applications inside or outside ARCANE OS."],
+  ["bridge", "Universal local Manifest V3 browser bridge connecting TWiN and Roshi desktop MCPs into signed-in browser profiles with a Domain Blocklist and transparent tab indicators."],
   ["DBOPFS", "A browser-native, source-available database that maps tables and records to the Origin Private File System."],
   ["DBOPFS-Studio", "A Chromium workspace for exploring, editing, previewing, printing, and managing DBOPFS application data stored in OPFS."],
   ["TheWizardNexus", "The public profile, ecosystem directory, verified telemetry, and project atlas for The Wizard Nexus."],

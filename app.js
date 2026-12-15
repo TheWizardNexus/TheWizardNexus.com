@@ -167,9 +167,13 @@ function projectMaturityLabel(project) {
 
 function renderProjectCard(project) {
   const maturity = projectMaturityLabel(project);
+  const storeLink = project.storeUrl
+    ? `<a class="secondary" href="${escapeHtml(project.storeUrl)}" target="_blank" rel="noopener">Chrome Web Store ↗</a>`
+    : "";
   const repository = project.repositoryUrl && project.sourceBoundary === "Public repository"
     ? `<a class="secondary" href="${escapeHtml(project.repositoryUrl)}">Inspect repository ↗</a>`
     : "";
+  const links = [storeLink, repository].filter(Boolean).join("");
 
   return `<article class="project-card" data-project-slug="${escapeHtml(project.slug)}" data-accent="${escapeHtml(project.accent)}">
       <div class="project-media">
@@ -183,12 +187,12 @@ function renderProjectCard(project) {
         <h3><a class="project-tile-link" href="${escapeHtml(project.url)}">${escapeHtml(project.name)}</a></h3>
         <p>${escapeHtml(project.description)}</p>
         <p class="project-boundaries"><span>${escapeHtml(project.sourceStatus)}</span>${project.deployment ? `<span>${escapeHtml(project.deployment)}</span>` : ""}</p>
-        ${repository ? `<div class="card-links">${repository}</div>` : ""}
+        ${links ? `<div class="card-links">${links}</div>` : ""}
       </div>
     </article>`;
 }
 
-const projectDisplayOrder = ["ax","astrolabe","arcane-os","arcane-os-sdk","precrisis","twin-compass","kempo","life-first-framework","toshokann","spellwire","scamurai","dbopfs","dbopfs-studio","redress","sentinel","mystics-and-minds"];
+const projectDisplayOrder = ["ax","astrolabe","arcane-os","arcane-os-sdk","twin-bridge","precrisis","twin-compass","kempo","life-first-framework","toshokann","spellwire","scamurai","dbopfs","dbopfs-studio","redress","sentinel","mystics-and-minds"];
 
 function renderProjects() {
   const grid = document.querySelector("#project-grid");

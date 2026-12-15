@@ -43,7 +43,7 @@ test("curated ecosystem accounts for every published interface without confusing
   const urls = projects.published.map((project) => project.url);
   const stages = new Map(projects.published.map((project) => [project.slug, project.stage]));
 
-  assert.equal(projects.published.length, 16);
+  assert.equal(projects.published.length, 17);
   assert.equal(projects.publishingNext.length, 2);
   assert.equal(new Set(slugs).size, slugs.length);
   assert.equal(new Set(urls).size, urls.length);
@@ -115,6 +115,11 @@ test("technology manifest preserves all canonical sites, headers, and five publi
       image: "https://raw.githubusercontent.com/TheWizardNexus/DBOPFS-Studio/main/assets/dbopfs-studio-readme-header.png",
       repository: "https://github.com/TheWizardNexus/DBOPFS-Studio",
     },
+    "twin-bridge": {
+      site: "https://bridge.thewizardnexus.com/",
+      image: "assets/twins-bridge-banner.png",
+      repository: "https://github.com/TheWizardNexus/bridge",
+    },
     spellwire: {
       site: "https://thewizardnexus.github.io/SpellWire/",
       image: "assets/spellwire-showcase-banner-v2.svg",
@@ -162,7 +167,7 @@ test("technology manifest preserves all canonical sites, headers, and five publi
     },
   });
   const publicRepositories = projects.published.filter((project) => project.repositoryUrl);
-  assert.equal(publicRepositories.length, 5);
+  assert.equal(publicRepositories.length, 6);
   assert.ok(publicRepositories.every((project) => project.sourceBoundary === "Public repository"));
   await Promise.all([
     access(path.join(ROOT, "assets", "spellwire-showcase-banner-v2.svg")),
@@ -451,6 +456,7 @@ test("the public nexus uses focused pages while preserving the complete ecosyste
   const technologyNoScript = byName.get("technology.html").match(/<noscript>([\s\S]*?)<\/noscript>/)?.[1] || "";
   assert.equal([...technologyNoScript.matchAll(/href="https:\/\/thewizardnexus\.github\.io\/(?!TheWizardNexus\.com)/g)].length, 13);
   assert.match(technologyNoScript, /href="https:\/\/riaevangelist\.github\.io\/life-first-framework\/"/);
+  assert.match(technologyNoScript, /href="https:\/\/bridge\.thewizardnexus\.com\/"/);
   assert.match(technologyNoScript, /href="https:\/\/precrisis\.ai\/"/);
   assert.doesNotMatch(byName.get("ecosystem.html"), /id="project-grid"|id="project-search"|id="project-filters"/);
   assert.match(byName.get("ecosystem.html"), /How We Build/);
