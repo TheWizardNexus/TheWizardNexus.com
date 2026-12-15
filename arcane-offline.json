@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "appId": "wizard-nexus",
   "appVersion": "0.1.0",
-  "sdkVersion": "1.0.2",
-  "revision": "784de9d5-1558-4d62-9787-29c00c48749c",
+  "sdkVersion": "1.0.3",
+  "revision": "93793fdf-ad0a-438f-8852-c0a5a2639496",
   "mode": "release",
   "assets": [
     "./404.html",
