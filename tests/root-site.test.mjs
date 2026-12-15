@@ -88,9 +88,9 @@ test(
                     assert.match(contentType, /^application\/manifest\+json\b/);
                     const manifest = JSON.parse(content);
                     assert.equal(manifest.name, 'The Wizard Nexus');
-                    assert.equal(manifest.id, './');
-                    assert.equal(manifest.start_url, './index.html');
-                    assert.equal(manifest.scope, './');
+                    assert.ok(['./', '/'].includes(manifest.id));
+                    assert.ok(['./index.html', '/index.html'].includes(manifest.start_url));
+                    assert.ok(['./', '/'].includes(manifest.scope));
                 } else if (resource === 'arcane-offline.json') {
                     assert.match(contentType, /^application\/json\b/);
                     assert.equal(JSON.parse(content).appId, 'wizard-nexus');

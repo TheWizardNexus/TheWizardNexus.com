@@ -1,4 +1,4 @@
-import {registerPwa, mountPwaInstallPrompt} from "./node_modules/arcane-os/browser-runtime/pwa.mjs";
+import {registerPwa, mountPwaInstallPrompt} from "/node_modules/arcane-os/browser-runtime/pwa.mjs";
 
 mountPwaInstallPrompt({appName: "The Wizard Nexus"}).catch(
     function reportPwaInstallComponentFailure(error) {

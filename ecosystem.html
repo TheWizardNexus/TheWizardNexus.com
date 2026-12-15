@@ -81,6 +81,8 @@
     "./node_modules/arcane-os/runtime/arcane/modules/MemoryRecords.js": "./node_modules/arcane-os/runtime/arcane/modules/MemoryRecords.js",
     "./node_modules/arcane-os/runtime/arcane/modules/MessageAdvisory.js": "./node_modules/arcane-os/runtime/arcane/modules/MessageAdvisory.js",
     "./node_modules/arcane-os/runtime/arcane/modules/ModelDefinition.js": "./node_modules/arcane-os/runtime/arcane/modules/ModelDefinition.js",
+    "./node_modules/arcane-os/runtime/arcane/modules/NativeSpeechCapture.js": "./node_modules/arcane-os/runtime/arcane/modules/NativeSpeechCapture.js",
+    "./node_modules/arcane-os/runtime/arcane/modules/NativeSpeechPlayback.js": "./node_modules/arcane-os/runtime/arcane/modules/NativeSpeechPlayback.js",
     "./node_modules/arcane-os/runtime/arcane/modules/Ollama.js": "./node_modules/arcane-os/runtime/arcane/modules/Ollama.js",
     "./node_modules/arcane-os/runtime/arcane/modules/OllamaModelIdentifier.js": "./node_modules/arcane-os/runtime/arcane/modules/OllamaModelIdentifier.js",
     "./node_modules/arcane-os/runtime/arcane/modules/OllamaSettings.js": "./node_modules/arcane-os/runtime/arcane/modules/OllamaSettings.js",
@@ -138,14 +140,34 @@
     "./node_modules/arcane-os/runtime/arcane/sdk/ai/browser-whisper-worker.mjs": "./node_modules/arcane-os/browser-runtime/ai/browser-whisper-worker.mjs",
     "./node_modules/arcane-os/browser-runtime/ai/browser-wllama-runtime.mjs": "./node_modules/arcane-os/browser-runtime/ai/browser-wllama-runtime.mjs",
     "./node_modules/arcane-os/runtime/arcane/sdk/ai/browser-wllama-runtime.mjs": "./node_modules/arcane-os/browser-runtime/ai/browser-wllama-runtime.mjs",
+    "./node_modules/arcane-os/browser-runtime/ai/core-image.mjs": "./node_modules/arcane-os/browser-runtime/ai/core-image.mjs",
+    "./node_modules/arcane-os/runtime/arcane/sdk/ai/core-image.mjs": "./node_modules/arcane-os/browser-runtime/ai/core-image.mjs",
+    "./node_modules/arcane-os/browser-runtime/ai/core-local.mjs": "./node_modules/arcane-os/browser-runtime/ai/core-local.mjs",
+    "./node_modules/arcane-os/runtime/arcane/sdk/ai/core-local.mjs": "./node_modules/arcane-os/browser-runtime/ai/core-local.mjs",
+    "./node_modules/arcane-os/browser-runtime/ai/core-model-assets.mjs": "./node_modules/arcane-os/browser-runtime/ai/core-model-assets.mjs",
+    "./node_modules/arcane-os/runtime/arcane/sdk/ai/core-model-assets.mjs": "./node_modules/arcane-os/browser-runtime/ai/core-model-assets.mjs",
+    "./node_modules/arcane-os/browser-runtime/ai/core-onnx.mjs": "./node_modules/arcane-os/browser-runtime/ai/core-onnx.mjs",
+    "./node_modules/arcane-os/runtime/arcane/sdk/ai/core-onnx.mjs": "./node_modules/arcane-os/browser-runtime/ai/core-onnx.mjs",
+    "./node_modules/arcane-os/browser-runtime/ai/dbopfs-model-parts.mjs": "./node_modules/arcane-os/browser-runtime/ai/dbopfs-model-parts.mjs",
+    "./node_modules/arcane-os/runtime/arcane/sdk/ai/dbopfs-model-parts.mjs": "./node_modules/arcane-os/browser-runtime/ai/dbopfs-model-parts.mjs",
+    "./node_modules/arcane-os/browser-runtime/ai/dbopfs-model-resources.mjs": "./node_modules/arcane-os/browser-runtime/ai/dbopfs-model-resources.mjs",
+    "./node_modules/arcane-os/runtime/arcane/sdk/ai/dbopfs-model-resources.mjs": "./node_modules/arcane-os/browser-runtime/ai/dbopfs-model-resources.mjs",
     "./node_modules/arcane-os/browser-runtime/ai/decision-runtime.mjs": "./node_modules/arcane-os/browser-runtime/ai/decision-runtime.mjs",
     "./node_modules/arcane-os/runtime/arcane/sdk/ai/decision-runtime.mjs": "./node_modules/arcane-os/browser-runtime/ai/decision-runtime.mjs",
     "./node_modules/arcane-os/browser-runtime/ai/decision-worker.mjs": "./node_modules/arcane-os/browser-runtime/ai/decision-worker.mjs",
     "./node_modules/arcane-os/runtime/arcane/sdk/ai/decision-worker.mjs": "./node_modules/arcane-os/browser-runtime/ai/decision-worker.mjs",
     "./node_modules/arcane-os/browser-runtime/ai/digitalocean-speech.mjs": "./node_modules/arcane-os/browser-runtime/ai/digitalocean-speech.mjs",
     "./node_modules/arcane-os/runtime/arcane/sdk/ai/digitalocean-speech.mjs": "./node_modules/arcane-os/browser-runtime/ai/digitalocean-speech.mjs",
+    "./node_modules/arcane-os/browser-runtime/ai/kokoro-complete-input.mjs": "./node_modules/arcane-os/browser-runtime/ai/kokoro-complete-input.mjs",
+    "./node_modules/arcane-os/runtime/arcane/sdk/ai/kokoro-complete-input.mjs": "./node_modules/arcane-os/browser-runtime/ai/kokoro-complete-input.mjs",
     "./node_modules/arcane-os/browser-runtime/ai/model-controller.mjs": "./node_modules/arcane-os/browser-runtime/ai/model-controller.mjs",
     "./node_modules/arcane-os/runtime/arcane/sdk/ai/model-controller.mjs": "./node_modules/arcane-os/browser-runtime/ai/model-controller.mjs",
+    "./node_modules/arcane-os/browser-runtime/ai/model-observation.mjs": "./node_modules/arcane-os/browser-runtime/ai/model-observation.mjs",
+    "./node_modules/arcane-os/runtime/arcane/sdk/ai/model-observation.mjs": "./node_modules/arcane-os/browser-runtime/ai/model-observation.mjs",
+    "./node_modules/arcane-os/browser-runtime/ai/model-resource-bridge.mjs": "./node_modules/arcane-os/browser-runtime/ai/model-resource-bridge.mjs",
+    "./node_modules/arcane-os/runtime/arcane/sdk/ai/model-resource-bridge.mjs": "./node_modules/arcane-os/browser-runtime/ai/model-resource-bridge.mjs",
+    "./node_modules/arcane-os/browser-runtime/ai/onnx-tensors.mjs": "./node_modules/arcane-os/browser-runtime/ai/onnx-tensors.mjs",
+    "./node_modules/arcane-os/runtime/arcane/sdk/ai/onnx-tensors.mjs": "./node_modules/arcane-os/browser-runtime/ai/onnx-tensors.mjs",
     "./node_modules/arcane-os/browser-runtime/ai/speech-worker-client.mjs": "./node_modules/arcane-os/browser-runtime/ai/speech-worker-client.mjs",
     "./node_modules/arcane-os/runtime/arcane/sdk/ai/speech-worker-client.mjs": "./node_modules/arcane-os/browser-runtime/ai/speech-worker-client.mjs",
     "./node_modules/arcane-os/browser-runtime/ai/speech-worker-runtime.mjs": "./node_modules/arcane-os/browser-runtime/ai/speech-worker-runtime.mjs",
@@ -160,6 +182,14 @@
     "./node_modules/arcane-os/runtime/arcane/sdk/ai/wllama/index.mjs": "./node_modules/arcane-os/browser-runtime/ai/wllama/index.mjs",
     "./node_modules/arcane-os/browser-runtime/browser-device.mjs": "./node_modules/arcane-os/browser-runtime/browser-device.mjs",
     "./node_modules/arcane-os/runtime/arcane/sdk/browser-device.mjs": "./node_modules/arcane-os/browser-runtime/browser-device.mjs",
+    "./node_modules/arcane-os/browser-runtime/core/app-control.mjs": "./node_modules/arcane-os/browser-runtime/core/app-control.mjs",
+    "./node_modules/arcane-os/runtime/arcane/sdk/core/app-control.mjs": "./node_modules/arcane-os/browser-runtime/core/app-control.mjs",
+    "./node_modules/arcane-os/browser-runtime/core/client.mjs": "./node_modules/arcane-os/browser-runtime/core/client.mjs",
+    "./node_modules/arcane-os/runtime/arcane/sdk/core/client.mjs": "./node_modules/arcane-os/browser-runtime/core/client.mjs",
+    "./node_modules/arcane-os/browser-runtime/core/contracts.mjs": "./node_modules/arcane-os/browser-runtime/core/contracts.mjs",
+    "./node_modules/arcane-os/runtime/arcane/sdk/core/contracts.mjs": "./node_modules/arcane-os/browser-runtime/core/contracts.mjs",
+    "./node_modules/arcane-os/browser-runtime/core/native-diagnostics.mjs": "./node_modules/arcane-os/browser-runtime/core/native-diagnostics.mjs",
+    "./node_modules/arcane-os/runtime/arcane/sdk/core/native-diagnostics.mjs": "./node_modules/arcane-os/browser-runtime/core/native-diagnostics.mjs",
     "./node_modules/arcane-os/browser-runtime/dependencies/event-pubsub/dependencies/strong-type/index.js": "./node_modules/arcane-os/browser-runtime/dependencies/event-pubsub/dependencies/strong-type/index.js",
     "./node_modules/arcane-os/runtime/arcane/sdk/dependencies/event-pubsub/dependencies/strong-type/index.js": "./node_modules/arcane-os/browser-runtime/dependencies/event-pubsub/dependencies/strong-type/index.js",
     "./node_modules/arcane-os/browser-runtime/dependencies/event-pubsub/index.js": "./node_modules/arcane-os/browser-runtime/dependencies/event-pubsub/index.js",
@@ -170,6 +200,8 @@
     "./node_modules/arcane-os/runtime/arcane/sdk/dependencies/strong-type/index.js": "./node_modules/arcane-os/browser-runtime/dependencies/strong-type/index.js",
     "./node_modules/arcane-os/browser-runtime/dependencies/ws-share/WS.js": "./node_modules/arcane-os/browser-runtime/dependencies/ws-share/WS.js",
     "./node_modules/arcane-os/runtime/arcane/sdk/dependencies/ws-share/WS.js": "./node_modules/arcane-os/browser-runtime/dependencies/ws-share/WS.js",
+    "./node_modules/arcane-os/browser-runtime/document-acquisition.mjs": "./node_modules/arcane-os/browser-runtime/document-acquisition.mjs",
+    "./node_modules/arcane-os/runtime/arcane/sdk/document-acquisition.mjs": "./node_modules/arcane-os/browser-runtime/document-acquisition.mjs",
     "./node_modules/arcane-os/browser-runtime/dom-event-instrumentation.mjs": "./node_modules/arcane-os/browser-runtime/dom-event-instrumentation.mjs",
     "./node_modules/arcane-os/runtime/arcane/sdk/dom-event-instrumentation.mjs": "./node_modules/arcane-os/browser-runtime/dom-event-instrumentation.mjs",
     "./node_modules/arcane-os/browser-runtime/event-manager.mjs": "./node_modules/arcane-os/browser-runtime/event-manager.mjs",
@@ -193,6 +225,11 @@
     "arcane-os/ai/browser-decisions": "./node_modules/arcane-os/browser-runtime/ai/browser-decisions.mjs",
     "arcane-os/ai/browser-speech": "./node_modules/arcane-os/browser-runtime/ai/browser-speech.mjs",
     "arcane-os/ai/browser-wasm": "./node_modules/arcane-os/browser-runtime/ai/browser-wasm.mjs",
+    "arcane-os/ai/core-image": "./node_modules/arcane-os/browser-runtime/ai/core-image.mjs",
+    "arcane-os/ai/core-local": "./node_modules/arcane-os/browser-runtime/ai/core-local.mjs",
+    "arcane-os/ai/core-model-assets": "./node_modules/arcane-os/browser-runtime/ai/core-model-assets.mjs",
+    "arcane-os/ai/core-onnx": "./node_modules/arcane-os/browser-runtime/ai/core-onnx.mjs",
+    "arcane-os/ai/model-observation": "./node_modules/arcane-os/browser-runtime/ai/model-observation.mjs",
     "arcane-os/ai/tool-text-stream": "./node_modules/arcane-os/browser-runtime/ai/tool-text-stream.mjs",
     "arcane-os/ai/twin-cloud": "./node_modules/arcane-os/browser-runtime/ai/twin-cloud.mjs",
     "arcane-os/app-data-scope": "./node_modules/arcane-os/runtime/arcane/modules/AppDataScope.js",
@@ -202,7 +239,11 @@
     "arcane-os/conversation-closing-report": "./node_modules/arcane-os/runtime/arcane/modules/ConversationClosingReport.js",
     "arcane-os/conversation-timebox": "./node_modules/arcane-os/runtime/arcane/modules/ConversationTimebox.js",
     "arcane-os/core-local-model-catalog": "./node_modules/arcane-os/runtime/arcane/modules/CoreLocalModelCatalog.js",
+    "arcane-os/core/client": "./node_modules/arcane-os/browser-runtime/core/client.mjs",
+    "arcane-os/core/contracts": "./node_modules/arcane-os/browser-runtime/core/contracts.mjs",
+    "arcane-os/core/native-diagnostics": "./node_modules/arcane-os/browser-runtime/core/native-diagnostics.mjs",
     "arcane-os/dbopfs-document-library": "./node_modules/arcane-os/runtime/arcane/modules/DBOPFSDocumentLibrary.js",
+    "arcane-os/document-acquisition": "./node_modules/arcane-os/browser-runtime/document-acquisition.mjs",
     "arcane-os/dom-event-instrumentation": "./node_modules/arcane-os/browser-runtime/dom-event-instrumentation.mjs",
     "arcane-os/entities/ApiModelRecord.js": "./node_modules/arcane-os/runtime/arcane/entities/ApiModelRecord.js",
     "arcane-os/entities/Calculation.js": "./node_modules/arcane-os/runtime/arcane/entities/Calculation.js",
@@ -281,6 +322,8 @@
     "arcane-os/modules/MemoryRecords.js": "./node_modules/arcane-os/runtime/arcane/modules/MemoryRecords.js",
     "arcane-os/modules/MessageAdvisory.js": "./node_modules/arcane-os/runtime/arcane/modules/MessageAdvisory.js",
     "arcane-os/modules/ModelDefinition.js": "./node_modules/arcane-os/runtime/arcane/modules/ModelDefinition.js",
+    "arcane-os/modules/NativeSpeechCapture.js": "./node_modules/arcane-os/runtime/arcane/modules/NativeSpeechCapture.js",
+    "arcane-os/modules/NativeSpeechPlayback.js": "./node_modules/arcane-os/runtime/arcane/modules/NativeSpeechPlayback.js",
     "arcane-os/modules/Ollama.js": "./node_modules/arcane-os/runtime/arcane/modules/Ollama.js",
     "arcane-os/modules/OllamaModelIdentifier.js": "./node_modules/arcane-os/runtime/arcane/modules/OllamaModelIdentifier.js",
     "arcane-os/modules/OllamaSettings.js": "./node_modules/arcane-os/runtime/arcane/modules/OllamaSettings.js",
@@ -338,8 +381,8 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="TWiN Ecosystem: The Wizard Nexus">
     <meta property="og:description" content="One mission, many working systems: follow mapped relationships through Astrolabe and see what is forming next.">
-    <meta property="og:url" content="https://thewizardnexus.github.io/TheWizardNexus.com/ecosystem.html">
-    <meta property="og:image" content="https://thewizardnexus.github.io/TheWizardNexus.com/assets/wizard-nexus-social-preview-original.png?v=20260830c">
+    <meta property="og:url" content="https://thewizardnexus.com/ecosystem.html">
+    <meta property="og:image" content="https://thewizardnexus.com/assets/wizard-nexus-social-preview-original.png?v=20260830c">
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -347,12 +390,12 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="TWiN Ecosystem: The Wizard Nexus">
     <meta name="twitter:description" content="Follow TWiN’s mapped relationships through Astrolabe and see what is forming next.">
-    <meta name="twitter:image" content="https://thewizardnexus.github.io/TheWizardNexus.com/assets/wizard-nexus-social-preview-original.png?v=20260830c">
+    <meta name="twitter:image" content="https://thewizardnexus.com/assets/wizard-nexus-social-preview-original.png?v=20260830c">
     <meta name="twitter:image:alt" content="Many roads. One mission. Hard systems. Human stakes.">
     <link rel="icon" href="assets/wizard-nexus-favicon-16.png" sizes="16x16" type="image/png">
     <link rel="icon" href="assets/wizard-nexus-favicon-32.png" sizes="32x32" type="image/png">
     <link rel="apple-touch-icon" href="assets/wizard-nexus-apple-touch-icon.png?v=20260830c">
-    <link rel="canonical" href="https://thewizardnexus.github.io/TheWizardNexus.com/ecosystem.html">
+    <link rel="canonical" href="https://thewizardnexus.com/ecosystem.html">
     <link rel="stylesheet" href="./node_modules/arcane-os/runtime/arcane/css/theme.css">
     <link rel="stylesheet" href="./node_modules/arcane-os/runtime/arcane/css/primitives.css">
     <link rel="stylesheet" href="./styles.css">
@@ -360,15 +403,15 @@
     <script type="module" src="./app.js"></script>
     <title>TWiN Ecosystem: The Wizard Nexus</title>
   <link rel="stylesheet" href="ecosystem-diagram.css">
-  <link rel="manifest" href="./arcane.webmanifest">
-<script type="module" async data-arcane-pwa src="./arcane-pwa.mjs"></script>
+  <link rel="manifest" href="/arcane.webmanifest">
+<script type="module" async data-arcane-pwa src="/arcane-pwa.mjs"></script>
 </head>
   <body data-page="ecosystem">
     <a class="skip-link" href="ecosystem.html#main">Skip to the ecosystem</a>
     <header class="site-header">
       <a class="brand" href="index.html" aria-label="The Wizard Nexus home"><img class="brand-mark" src="assets/wizard-nexus-logo-96.png" width="40" height="40" alt=""><span class="brand-copy"><b>The Wizard Nexus</b><small>Systems · Tools · Evaluation</small></span></a>
       <button class="menu-button" type="button" aria-expanded="false" aria-controls="primary-navigation">Menu</button>
-      <nav id="primary-navigation" aria-label="Primary navigation"><a href="practice.html">Practice</a><a href="trust.html">Trust</a><a href="ecosystem.html">Ecosystem</a><a href="technology.html">Technology</a><a href="work.html">Services</a><a href="people.html">People</a><a class="nav-external" href="https://thewizardnexus.github.io/Zen-Sentry-Foundation/">Zen Sentry ↗</a><a class="nav-cta nav-contact" href="contact.html">Contact <span aria-hidden="true">↗</span></a></nav>
+      <nav id="primary-navigation" aria-label="Primary navigation"><a href="practice.html">Practice</a><a href="trust.html">Trust</a><a href="ecosystem.html">Ecosystem</a><a href="technology.html">Technology</a><a href="work.html">Services</a><a href="people.html">People</a><a class="nav-external" href="https://zsf.thewizardnexus.com/">Zen Sentry ↗</a><a class="nav-cta nav-contact" href="contact.html">Contact <span aria-hidden="true">↗</span></a></nav>
     </header>
 
     <main id="main">
@@ -396,7 +439,7 @@
 </div>
 <div class="legend">The top branches show areas of TWiN’s work. Arrows explain the specific Arcane development relationship; they do not imply that every tool is integrated into every application. Project maturity remains separate.</div>
 <p class="outside-label">DISTINCT IDENTITIES &amp; STEWARDSHIP</p>
-<div class="outside"><article><img src="assets/life-first-lantern-mark.png" alt="Life First lantern"><div><h4><a href="https://riaevangelist.github.io/life-first-framework/">Life First Framework ↗</a></h4><p>A related ethical framework independently stewarded by Roshi.</p></div></article><article><img src="assets/zen-sentry-logo.jpg" alt="Zen Sentry Foundation logo"><div><h4><a href="https://thewizardnexus.github.io/Zen-Sentry-Foundation/">Zen Sentry Foundation ↗</a></h4><p>Separate nonprofit organization, with its own programs, assets, and responsibilities.</p></div></article></div>
+<div class="outside"><article><img src="assets/life-first-lantern-mark.png" alt="Life First lantern"><div><h4><a href="https://riaevangelist.github.io/life-first-framework/">Life First Framework ↗</a></h4><p>A related ethical framework independently stewarded by Roshi.</p></div></article><article><img src="assets/zen-sentry-logo.jpg" alt="Zen Sentry Foundation logo"><div><h4><a href="https://zsf.thewizardnexus.com/">Zen Sentry Foundation ↗</a></h4><p>Separate nonprofit organization, with its own programs, assets, and responsibilities.</p></div></article></div>
 </section>        </div>
       </section>
       <section class="directory-section ecosystem-overview" aria-labelledby="wider-map-title">
@@ -437,7 +480,7 @@
   <section class="footer-group"><h2>Principles &amp; Practice</h2><ul><li><a href="practice.html">Our practice</a></li><li><a href="philosophy.html">Ethics &amp; Philosophy</a></li><li><a href="trust.html">Trust &amp; Boundaries</a></li></ul></section>
   <section class="footer-group"><h2>Technology &amp; Updates</h2><ul><li><a href="technology.html">Technology</a></li><li><a href="ecosystem.html">Ecosystem</a></li><li><a href="code.html">Public code</a></li><li><a href="signal.html">Public signal</a></li><li><a href="linkedin-signal.html">LinkedIn signal</a></li></ul></section>
   <section class="footer-group"><h2>Services</h2><ul><li><a href="work.html">All services &amp; pricing</a></li><li><a href="service-strategy.html">Behavioral-health strategy</a></li><li><a href="service-programs.html">Program development &amp; evaluation</a></li><li><a href="service-policy.html">Policy &amp; procedure engineering</a></li><li><a href="service-precrisis.html">White-label PreCrisis</a></li><li><a href="service-private-ai.html">Private AI: cloud or local</a></li><li><a href="service-military-ai.html">Private IL-2 through IL-6 AI</a></li><li><a href="service-cyber.html">Cyber Rainbow 6</a></li></ul></section>
-  <section class="footer-group"><h2>Zen Sentry Foundation</h2><p>Separate nonprofit organization</p><ul><li><a href="zen-sentry.html">Our relationship</a></li><li><a href="https://thewizardnexus.github.io/Zen-Sentry-Foundation/">Visit Zen Sentry ↗</a></li></ul></section>
+  <section class="footer-group"><h2>Zen Sentry Foundation</h2><p>Separate nonprofit organization</p><ul><li><a href="zen-sentry.html">Our relationship</a></li><li><a href="https://zsf.thewizardnexus.com/">Visit Zen Sentry ↗</a></li></ul></section>
 </nav><a class="footer-linkedin" href="https://www.linkedin.com/company/the-wizard-nexus/" aria-label="TWiN on LinkedIn" title="TWiN on LinkedIn"><span aria-hidden="true">in</span></a><p class="footer-note">Many roads. One mission. // <span data-current-year>2026</span></p></footer>
   </body>
 </html>

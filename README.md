@@ -32,7 +32,7 @@
   <a href="https://thewizardnexus.github.io/KEMPO/philosophy.html">Philosophy</a> ·
   <a href="https://thewizardnexus.github.io/TheWizardNexus.com/trust.html">Trust</a> ·
   <a href="https://thewizardnexus.github.io/TheWizardNexus.com/people.html">People</a> ·
-  <a href="https://thewizardnexus.github.io/Zen-Sentry-Foundation/">Zen Sentry</a> ·
+  <a href="https://zsf.thewizardnexus.com/">Zen Sentry</a> ·
   <a href="https://thewizardnexus.github.io/TheWizardNexus.com/work.html">Services</a> ·
   <a href="https://thewizardnexus.github.io/TheWizardNexus.com/contact.html">Contact</a>
 </p>
@@ -66,7 +66,7 @@ A public interface does not automatically mean public source, production readine
 - [KEMPO philosophy](https://thewizardnexus.github.io/KEMPO/philosophy.html) — the full public philosophy of practiced judgment under pressure.
 - [Life First Framework](https://riaevangelist.github.io/life-first-framework/) — an open working framework for life, dignity, agency, accountability, and repair ([repository](https://github.com/RIAEvangelist/life-first-framework)).
 - [Trust](https://thewizardnexus.github.io/TheWizardNexus.com/trust.html) — accountable decisions, evidence, privacy, maturity, source boundaries, and repair.
-- [Zen Sentry Foundation](https://thewizardnexus.github.io/Zen-Sentry-Foundation/) — research, tools, partnerships, and community initiatives for protection before crisis ([repository](https://github.com/TheWizardNexus/Zen-Sentry-Foundation)).
+- [Zen Sentry Foundation](https://zsf.thewizardnexus.com/) — research, tools, partnerships, and community initiatives for protection before crisis ([repository](https://github.com/TheWizardNexus/Zen-Sentry-Foundation)).
 - [Services](https://thewizardnexus.github.io/TheWizardNexus.com/work.html) — seven focused paths with clear one-time service-hour pricing, adjustable 1–20 hour checkout, and a discuss-pricing route.
 
 ## People
