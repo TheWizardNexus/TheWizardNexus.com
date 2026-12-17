@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T06:38:47.238Z",
+  "generatedAt": "2026-12-17T06:39:33.900Z",
   "source": {
     "profile": "https://github.com/TheWizardNexus/TheWizardNexus",
     "note": "Curated from the public TWiN profile, project-owned public interfaces, and the related public Life First project independently stewarded by Roshi. Public interfaces preserve separate maturity and source-boundary labels."
@@ -7,8 +7,8 @@
   "mapSnapshot": {
     "source": "https://github.com/TheWizardNexus/Astrolabe",
     "dataUrl": "https://raw.githubusercontent.com/TheWizardNexus/Astrolabe/main/index.html",
-    "points": 78,
-    "relationships": 171,
+    "points": 89,
+    "relationships": 214,
     "rings": 8
   },
   "published": [
