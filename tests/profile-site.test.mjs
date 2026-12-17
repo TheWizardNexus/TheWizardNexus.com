@@ -647,7 +647,13 @@ test("every focused page has canonical metadata and every internal HTML route re
     for (const link of localLinks) assert.ok(rootEntries.includes(link), `${pageName} links to missing ${link}`);
   }
   assert.equal([...sitemap.matchAll(/<loc>/g)].length, pageNames.length);
-  assert.match(robots, new RegExp(`https://thewizardnexus.com/sitemap\\.xml`));
+  const rootHtmlPages = rootEntries.filter((name) => name.endsWith(".html") && name !== "404.html");
+  assert.deepEqual(rootHtmlPages.sort(), [...pageNames].sort(), "every indexable root HTML page must be in PAGE_NAMES and sitemap.xml");
+  assert.doesNotMatch(sitemap, /404\.html|zen-sentry-foundation/);
+  assert.match(robots, /^User-agent:\s*\*/m);
+  assert.match(robots, /^Allow:\s*\//m);
+  assert.match(robots, /^Sitemap:\s*https:\/\/thewizardnexus\.com\/sitemap\.xml\s*$/m);
+  assert.doesNotMatch(sitemap, /https:\/\/(?:www\.thewizardnexus\.com|thewizardnexus\.github\.io\/TheWizardNexus\.com)/);
   assert.match(workflow, /branches: \[main\]/);
   assert.match(workflow, /node --check app\.js/);
   assert.match(workflow, /node --test tests\/profile-site\.test\.mjs/);
@@ -687,16 +693,30 @@ test("no-script telemetry fallbacks agree across the focused pages", async () =>
   }
 });
 
-test("the homepage is a concise, consistently linked orientation to the public work", async () => {
-  const home = await read("index.html");
+test("the homepage leads software-first above the fold while keeping consulting secondary", async () => {
+  const [home, technology] = await Promise.all([read("index.html"), read("technology.html")]);
+  const mainHtml = home.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] || "";
   const pathways = home.match(/<div class="home-pathway-grid">([\s\S]*?)<\/section>/)?.[1] || "";
   for (const page of ["technology.html", "practice.html", "work.html"]) assert.ok(pathways.includes(`href="${page}"`));
   assert.doesNotMatch(home, /class="team-preview-portraits"|class="portfolio-project-links"|id="project-grid"/);
   assert.match(home, /The Wizard Nexus(?: LLC)? \(TWiN\)/);
-  assert.match(home, /class="home-products"[\s\S]*PreCrisis AI[\s\S]*DBOPFS 1\.0\.0/);
+  assert.match(mainHtml, /class="hero-launchpad"[\s\S]*PreCrisis AI[\s\S]*ARCANE OS &amp; SDK[\s\S]*KEMPO-100[\s\S]*BOSS Libraries[\s\S]*Roshi MCP Suite &amp; TWiN’s Bridge/);
+  assert.match(mainHtml, /class="home-products"[\s\S]*PreCrisis AI[\s\S]*ARCANE OS &amp; SDK[\s\S]*KEMPO-100 &amp; TWiN Compass[\s\S]*BOSS Libraries[\s\S]*Roshi MCP Suite &amp; TWiN’s Bridge[\s\S]*DBOPFS 1\.0\.0/);
+  for (const url of [
+    "https://precrisis.ai/",
+    "https://thewizardnexus.github.io/ARCANE-OS/",
+    "https://thewizardnexus.github.io/KEMPO/",
+    "https://bosslibraries.com/",
+    "https://bridge.thewizardnexus.com/",
+    "https://thewizardnexus.github.io/DBOPFS/",
+  ]) assert.ok(mainHtml.includes(`href="${url}"`), `homepage should expose direct product CTA ${url}`);
+  assert.ok(mainHtml.indexOf('class="hero-launchpad"') < mainHtml.indexOf('class="home-products"'));
+  assert.ok(mainHtml.indexOf('class="home-products"') < mainHtml.indexOf('class="home-mission'));
+  assert.ok(mainHtml.indexOf('class="home-products"') < mainHtml.indexOf('href="work.html"'));
+  assert.match(mainHtml, /Optional deployment &amp; advisory support|Secondary to our core software products/i);
+  assert.match(technology, /class="tech-product-models"[\s\S]*BOSS Libraries[\s\S]*Roshi MCP Suite/);
   assert.match(home, /class="home-zsf-feature"[\s\S]*assets\/zen-sentry-logo\.jpg/);
   assert.ok(home.indexOf('class="home-zsf-feature"') < home.indexOf('practice-dojo home-dojo'));
-
 });
 
 test("every page identifies TWiN by its strategic role instead of a generic public label", async () => {
