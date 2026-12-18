@@ -49,7 +49,7 @@ TWiN is a **woman-led, Veteran-founded, clinically informed team** founded by **
 
 ## Technology and public source
 
-The [Technology directory](https://thewizardnexus.github.io/TheWizardNexus.com/technology.html) links the public project sites across four pathways and renders project-owned header art, a project-specific commissioned banner, or—where neither is available—the project’s GitHub repository card. A repository link appears only where the source repository is public.
+The homepage ([`index.html`](index.html)) leads software-first above the fold with the **Flagship Software Stack** (`#software-products`: **PreCrisis AI**, **ARCANE OS & SDK**, **KEMPO-100**, **BOSS Libraries**, and **Roshi MCP Suite & TWiN's Bridge**), while consulting services remain secondary. The [Technology directory](https://thewizardnexus.github.io/TheWizardNexus.com/technology.html) and [Ecosystem map](https://thewizardnexus.github.io/TheWizardNexus.com/ecosystem.html) link the public project sites across four pathways and render project-owned header art, a project-specific commissioned banner, or—where neither is available—the project’s GitHub repository card. A repository link appears only where the source repository is public.
 
 - [The Wizard Nexus on GitHub](https://github.com/TheWizardNexus)
 - [Roshi on GitHub](https://github.com/RIAEvangelist)
@@ -57,7 +57,7 @@ The [Technology directory](https://thewizardnexus.github.io/TheWizardNexus.com/t
 - [Measured public signal](https://thewizardnexus.github.io/TheWizardNexus.com/signal.html)
 - [Dated LinkedIn signal](https://thewizardnexus.github.io/TheWizardNexus.com/linkedin-signal.html)
 
-A public interface does not automatically mean public source, production readiness, clinical validation, or authorization for consequential use. The site labels those boundaries directly.
+A public interface does not automatically mean public source, production readiness, clinical validation, or authorization for consequential use. The site labels those boundaries directly. Crawl metadata is declared in [`robots.txt`](robots.txt) and [`sitemap.xml`](sitemap.xml) (20 canonical indexable pages, with `noindex` on [`404.html`](404.html) and [`zen-sentry-foundation/index.html`](zen-sentry-foundation/index.html)).
 
 ## Practice, foundation, and services
 
@@ -79,7 +79,7 @@ A public interface does not automatically mean public source, production readine
 
 ## This repository
 
-This repository is the plain HTML, CSS, and JavaScript source for **TheWizardNexus.com**, using **Arcane SDK** for its shared runtime, theme, installation, offline pages, DBOPFS storage, and mail integration. It publishes the selected browser package to GitHub Pages from `main` through [the Pages workflow](.github/workflows/profile-site.yml). The public, one-time Stripe service-hour catalog is recorded in [`data/service-products.json`](data/service-products.json); it contains public product, price, and Payment Link identifiers only—never secret keys.
+This repository is the plain HTML, CSS, and JavaScript source for **TheWizardNexus.com**, using **Arcane SDK** (currently locked at `arcane-os@1.0.3` in `package-lock.json`, providing page-local PWA install auto-fade) for its shared runtime, theme, installation, offline pages, DBOPFS storage, and mail integration. It publishes the selected browser package to GitHub Pages from `main` through [the Pages workflow](.github/workflows/profile-site.yml). The public, one-time Stripe service-hour catalog is recorded in [`data/service-products.json`](data/service-products.json); it contains public product, price, and Payment Link identifiers only—never secret keys.
 
 During development, `package.json` declares `"arcane-os": "latest"`. Retain `package-lock.json` as the record of the resolved SDK and dependency tree. An exact SDK declaration begins only when Roshi explicitly designates this application as a production build.
 
@@ -111,6 +111,17 @@ For each development pull and dependency refresh, coordinate the dependency and 
 When the installed SDK version changes, run `npm run prepare:site` and commit the updated lockfile and generated files together. The committed dependency installation above remains the setup path for serving the prepared site; development refreshes use the sequence here.
 
 GitHub Actions installs the runtime recorded in the lockfile, refreshes public telemetry, and runs the configured source checks. After synchronizing its snapshot commit, it copies the files listed in the committed `ARCANE_APP_RELEASE.json` into `output/pages` once, checks that upload, and deploys it. It does not regenerate the repository or run the SDK packager. The copy preserves an optional root `CNAME`.
+
+Verify the repository locally using the same checks as CI:
+
+```sh
+node --check app.js
+node --check scripts/telemetry-quality.mjs
+node --check scripts/update-profile-data.mjs
+node --test tests/root-site.test.mjs tests/profile-site.test.mjs tests/contact-policy.test.mjs
+node scripts/copy-site.mjs
+node --test tests/published-site.test.mjs
+```
 
 For an optional separate static export, `npm run build` packages the prepared website and its selected SDK runtime into `dist/wizard-nexus`, including an optional root `CNAME`. The authored [`arcane-app.json`](arcane-app.json) selects the public content; [`arcane-packager.json`](arcane-packager.json) keeps this application at the repository root. When using that export, copy its complete contents, including its `node_modules` directory, to the selected document root.
 
