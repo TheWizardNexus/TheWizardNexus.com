@@ -54,12 +54,15 @@ test("curated ecosystem accounts for every published interface without confusing
   assert.ok(projects.published.every((project) => project.stage.trim().length > 0));
   assert.ok(projects.published.every((project) => ["guide", "build", "apply", "map"].includes(project.pathway)));
   assert.ok(projects.published.every((project) => project.relationship.trim().length > 0));
-  assert.ok(projects.publishingNext.every((project) => project.stage === "Development"));
+  assert.ok(projects.publishingNext.every((project) => ["Development", "Live"].includes(project.stage)));
+  assert.equal(projects.publishingNext.find((project) => project.name === "SDE")?.stage, "Development");
+  assert.equal(projects.publishingNext.find((project) => project.name === "Warrior Spirit Companion")?.stage, "Live");
   assert.equal(stages.get("arcane-os"), "Development");
+  assert.equal(stages.get("arcane-os-sdk"), "Released 1.1.1");
   assert.equal(stages.get("dbopfs"), "Released 1.0.0");
   assert.equal(stages.get("twin-compass"), "Released 1.0.0");
   assert.equal(stages.get("life-first-framework"), "Public working draft 0.3");
-  assert.equal(stages.get("precrisis"), "Development");
+  assert.equal(stages.get("precrisis"), "Live");
   assert.equal(stages.get("scamurai"), "Pre-release");
   assert.equal(stages.get("redress"), "Inside ARCANE");
   assert.deepEqual(
