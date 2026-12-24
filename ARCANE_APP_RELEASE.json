@@ -18,7 +18,7 @@
       "offlineManifest": "arcane-offline.json",
       "worker": "arcane-sw.js",
       "sdkVersion": "1.0.3",
-      "revision": "99122c2e-b2f3-4e52-9a09-1ada62fc49a2"
+      "revision": "b7e99b05-151f-4c27-ae27-22c153c5974c"
     }
   },
   "files": [

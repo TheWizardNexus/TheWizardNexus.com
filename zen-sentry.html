@@ -404,6 +404,18 @@
     <title>Zen Sentry Foundation: The Wizard Nexus</title>
   <link rel="manifest" href="./arcane.webmanifest">
 <script type="module" async data-arcane-pwa src="./arcane-pwa.mjs"></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-NMZ5V90LDR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-NMZ5V90LDR', {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      page_location: window.location.origin + window.location.pathname
+    });
+  </script>
 </head>
   <body data-page="zen-sentry">
     <a class="skip-link" href="zen-sentry.html#main">Skip to the foundation mission</a>

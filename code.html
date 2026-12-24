@@ -404,6 +404,18 @@
     <title>TWiN Public Code: The Wizard Nexus</title>
   <link rel="manifest" href="./arcane.webmanifest">
 <script type="module" async data-arcane-pwa src="./arcane-pwa.mjs"></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-NMZ5V90LDR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-NMZ5V90LDR', {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      page_location: window.location.origin + window.location.pathname
+    });
+  </script>
 </head>
   <body data-page="code">
     <a class="skip-link" href="code.html#main">Skip to public code</a>
