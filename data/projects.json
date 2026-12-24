@@ -35,8 +35,8 @@
       "category": "Developer platform",
       "pathway": "build",
       "relationship": "Builds and packages Arcane applications",
-      "stage": "Development",
-      "maturity": "Development",
+      "stage": "Released 1.1.1",
+      "maturity": "Released",
       "description": "A development SDK and CLI for building, testing, packaging, and managing Arcane applications inside or outside ARCANE OS.",
       "url": "https://thewizardnexus.github.io/arcane-os-sdk/",
       "repositoryUrl": "https://github.com/TheWizardNexus/arcane-os-sdk",
@@ -44,7 +44,8 @@
       "sourceStatus": "Public repository",
       "sourceBoundary": "Public repository",
       "featured": true,
-      "accent": "blue"
+      "accent": "blue",
+      "version": "1.1.1"
     },
     {
       "slug": "ax",
@@ -231,10 +232,10 @@
       "category": "Behavioral-health system",
       "pathway": "apply",
       "relationship": "Applies TWiN systems to earlier human care",
-      "stage": "Development",
-      "maturity": "Development",
+      "stage": "Live",
+      "maturity": "Live",
       "deployment": "TWiN flagship system",
-      "description": "PreCrisis is being developed to support human-reviewed suicide detection, intervention, and prevention while keeping care decisions with appropriate people.",
+      "description": "A live, local-first behavioral-health and upstream suicide-prevention platform supporting human-reviewed detection, intervention, and continuity while keeping care decisions with appropriate people.",
       "url": "https://precrisis.ai/",
       "repositoryUrl": null,
       "image": "assets/precrisis-header.png",
@@ -321,8 +322,8 @@
     },
     {
       "name": "Warrior Spirit Companion",
-      "stage": "Development",
-      "description": "A Veteran-community PreCrisis companion is in development; its first public TWiN project site is forthcoming."
+      "stage": "Live",
+      "description": "A live Veteran-community PreCrisis companion deployed at https://ai.precrisis.ai/?org=warrior-spirit."
     }
   ]
 }
