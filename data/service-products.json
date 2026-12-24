@@ -1,11 +1,13 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-08-25T03:12:33.0038666Z",
+  "generatedAt": "2026-12-24T09:00:00.000Z",
   "source": {
-    "provider": "Stripe",
+    "provider": "Polar",
     "account": "The Wizard Nexus",
+    "organizationSlug": "thewizardnexus",
+    "organizationId": "7be67440-a8a1-4220-9b90-3ab90b6b8946",
     "livemode": true,
-    "note": "Verified live one-time service-hour catalog. Public IDs and hosted checkout URLs are not secrets; no API credential is stored in this repository."
+    "note": "Verified live one-time service-hour catalog on Polar. Public IDs and hosted checkout URLs are not secrets; no API credential is stored in this repository."
   },
   "purchasePolicy": {
     "currency": "usd",
@@ -28,10 +30,10 @@
       "paymentType": "one_time",
       "recurring": null,
       "extras": "No separate seat or usage charge.",
-      "stripeProductId": "prod_V8RVTpNco5UBtE",
-      "stripePriceId": "price_1U8AcxABxO1kz6t3hDhy6ces",
-      "stripePaymentLinkId": "plink_1U8Ae6ABxO1kz6t36M7jg6aU",
-      "purchaseUrl": "https://buy.stripe.com/8x2cN4a9e1vT3TI2Fl2Ji05"
+      "polarProductId": "3fb6c9c7-aa41-49ae-817f-5a1d852e7550",
+      "polarPriceId": "ccec7d91-d411-48b3-8fcd-099a349a0d1e",
+      "polarCheckoutLinkId": "c46601c9-84e4-44b2-ac61-3d72e1f9d840",
+      "purchaseUrl": "https://buy.polar.sh/polar_cl_14u1zNzebFNrrTgQJWf9VXIIn1JcLHUTFQmVO4JEqVk"
     },
     {
       "slug": "program-development-evaluation",
@@ -41,10 +43,10 @@
       "paymentType": "one_time",
       "recurring": null,
       "extras": "No separate seat or usage charge.",
-      "stripeProductId": "prod_V8RWyYq0FqPJKk",
-      "stripePriceId": "price_1U8AdNABxO1kz6t35xF1iVof",
-      "stripePaymentLinkId": "plink_1U8AeRABxO1kz6t3trQg0xhs",
-      "purchaseUrl": "https://buy.stripe.com/3cIcN4gxC7UhfCq3Jp2Ji09"
+      "polarProductId": "e32d3441-d579-463c-b520-c9faba42a4e4",
+      "polarPriceId": "84aeb1fb-83d1-4ed1-9b87-1dc8b416340f",
+      "polarCheckoutLinkId": "84326731-5332-469d-899b-59bb9e501dad",
+      "purchaseUrl": "https://buy.polar.sh/polar_cl_X83SXoYCqbygXoW4IOyBHwdvpiR7B1K6f0NLR2EMnt6"
     },
     {
       "slug": "policy-procedure-engineering",
@@ -54,10 +56,10 @@
       "paymentType": "one_time",
       "recurring": null,
       "extras": "No separate seat or usage charge.",
-      "stripeProductId": "prod_V8RWb9KGK8J2O9",
-      "stripePriceId": "price_1U8AdMABxO1kz6t3Qt8JdnXP",
-      "stripePaymentLinkId": "plink_1U8AeTABxO1kz6t3HpLDwOF1",
-      "purchaseUrl": "https://buy.stripe.com/00weVc816fmJ89YcfV2Ji0b"
+      "polarProductId": "45091dcb-7bca-4122-8fef-9e0f4b9f2794",
+      "polarPriceId": "5a4771dd-8dfb-4730-aa73-35b20852387c",
+      "polarCheckoutLinkId": "9e60c4a7-f6d0-4bb0-a076-f9da987aa6a5",
+      "purchaseUrl": "https://buy.polar.sh/polar_cl_Xbf1UiPiPVLhkD5pPcIOtSv6rigiqfFs3bEld2F3qw6"
     },
     {
       "slug": "white-label-precrisis",
@@ -67,10 +69,10 @@
       "paymentType": "one_time",
       "recurring": null,
       "extras": "Seats and licenses are priced separately.",
-      "stripeProductId": "prod_V8RWfRk4TivfVx",
-      "stripePriceId": "price_1U8AdOABxO1kz6t3t6lvkIVC",
-      "stripePaymentLinkId": "plink_1U8AeQABxO1kz6t3qnKvcDxK",
-      "purchaseUrl": "https://buy.stripe.com/14AbJ0fty7Uhai66VB2Ji08"
+      "polarProductId": "1da66a43-f787-434c-b5fb-405d5a99c5da",
+      "polarPriceId": "71c2540d-757c-4214-b741-ce5fa5ab87ab",
+      "polarCheckoutLinkId": "d05619ee-5bc8-4adf-9226-d402b5b03e23",
+      "purchaseUrl": "https://buy.polar.sh/polar_cl_j4HOBN34Oew2rgZWvURZk3UgZOX259uky8W3D0wkwgI"
     },
     {
       "slug": "private-ai-cloud-local",
@@ -80,10 +82,10 @@
       "paymentType": "one_time",
       "recurring": null,
       "extras": "Seats, usage, infrastructure, and third-party costs are separate.",
-      "stripeProductId": "prod_V8RWT7TEw8UPSG",
-      "stripePriceId": "price_1U8AdKABxO1kz6t3PxiSAzN8",
-      "stripePaymentLinkId": "plink_1U8AeOABxO1kz6t3Q36yyrcf",
-      "purchaseUrl": "https://buy.stripe.com/28EeVc5SY8Yl2PE5Rx2Ji06"
+      "polarProductId": "84511100-31c7-40bc-a273-19f9b4428a47",
+      "polarPriceId": "63814601-9731-42aa-aa47-7932828ffbe5",
+      "polarCheckoutLinkId": "7a28ac9d-e8b0-4a64-86ea-06f49326b5ca",
+      "purchaseUrl": "https://buy.polar.sh/polar_cl_KWxEVLthTqQvm1uaBjYywYxj9wMz8pS9tUyK63Ho85R"
     },
     {
       "slug": "private-il2-il6-ai",
@@ -93,10 +95,10 @@
       "paymentType": "one_time",
       "recurring": null,
       "extras": "Seats, usage, infrastructure, compliance support, and third-party costs are separate.",
-      "stripeProductId": "prod_V8RWn2LOwQ4tOM",
-      "stripePriceId": "price_1U8AdJABxO1kz6t3WLzlxOZE",
-      "stripePaymentLinkId": "plink_1U8AeSABxO1kz6t3vZKp1t40",
-      "purchaseUrl": "https://buy.stripe.com/6oU28qepufmJ1LA3Jp2Ji0a"
+      "polarProductId": "19c628b9-764c-400d-ae6b-95711ab7b4c0",
+      "polarPriceId": "5a67a8d1-c3b9-4ad8-b795-b39485f19b8b",
+      "polarCheckoutLinkId": "26d24fa5-2c8f-42cf-b3fc-702c5fcbe999",
+      "purchaseUrl": "https://buy.polar.sh/polar_cl_DAJk3F9Wg2LgKuLJYpD79Ice7ASXnm07n9vus3Z1eLK"
     },
     {
       "slug": "cyber-rainbow-6",
@@ -106,10 +108,10 @@
       "paymentType": "one_time",
       "recurring": null,
       "extras": "Seats, usage, infrastructure, and third-party costs are separate.",
-      "stripeProductId": "prod_V8RWfyXAf39tH0",
-      "stripePriceId": "price_1U8AdLABxO1kz6t3FvflNbpY",
-      "stripePaymentLinkId": "plink_1U8AePABxO1kz6t38DOQwqh5",
-      "purchaseUrl": "https://buy.stripe.com/00w00i2GM0rPdui7ZF2Ji07"
+      "polarProductId": "47b0dd14-161b-43ec-90e3-b2978036baaa",
+      "polarPriceId": "d563add4-0a44-4c65-a125-d4dc204b9d7c",
+      "polarCheckoutLinkId": "3615777a-0d17-4be8-ba15-b4c9c614951b",
+      "purchaseUrl": "https://buy.polar.sh/polar_cl_oVqucPvuPi3LNfgyQc2N0gZyHap9AgN4OuxjZ1xDvfm"
     }
   ]
 }

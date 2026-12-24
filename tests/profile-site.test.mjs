@@ -377,8 +377,10 @@ test("service-hour catalog is clear, one-time, quantity-adjustable, and consiste
   const expectedBySlug = new Map(SERVICE_PRODUCTS.map((product) => [product.slug, product]));
 
   assert.equal(catalog.schemaVersion, 1);
-  assert.equal(catalog.source.provider, "Stripe");
+  assert.equal(catalog.source.provider, "Polar");
   assert.equal(catalog.source.account, "The Wizard Nexus");
+  assert.equal(catalog.source.organizationSlug, "thewizardnexus");
+  assert.equal(catalog.source.organizationId, "7be67440-a8a1-4220-9b90-3ab90b6b8946");
   assert.equal(catalog.source.livemode, true);
   assert.ok(Number.isFinite(Date.parse(catalog.generatedAt)));
   assert.equal(catalog.purchasePolicy.currency, "usd");
@@ -397,10 +399,14 @@ test("service-hour catalog is clear, one-time, quantity-adjustable, and consiste
     assert.equal(product.unitPriceCents, expected.unitPriceCents);
     assert.equal(product.paymentType, "one_time");
     assert.equal(product.recurring, null);
-    assert.match(product.stripeProductId, /^prod_[A-Za-z0-9]+$/);
-    assert.match(product.stripePriceId, /^price_[A-Za-z0-9]+$/);
-    assert.match(product.stripePaymentLinkId, /^plink_[A-Za-z0-9]+$/);
-    assert.match(product.purchaseUrl, /^https:\/\/buy\.stripe\.com\/[A-Za-z0-9]+$/);
+    const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+    assert.match(product.polarProductId, uuidPattern);
+    assert.match(product.polarPriceId, uuidPattern);
+    assert.match(product.polarCheckoutLinkId, uuidPattern);
+    assert.match(product.purchaseUrl, /^https:\/\/buy\.polar\.sh\/polar_cl_[A-Za-z0-9]+$/);
+    assert.equal(product.stripeProductId, undefined);
+    assert.equal(product.stripePriceId, undefined);
+    assert.equal(product.stripePaymentLinkId, undefined);
 
     const displayPrice = `$${(product.unitPriceCents / 100).toLocaleString("en-US")}`;
     const card = work.match(new RegExp(`<article data-service-product="${escapeRegex(product.slug)}">([\\s\\S]*?)<\\/article>`))?.[1] || "";
@@ -413,7 +419,8 @@ test("service-hour catalog is clear, one-time, quantity-adjustable, and consiste
     assert.match(card, new RegExp(`href="${escapeRegex(product.purchaseUrl)}"`));
     assert.match(card, new RegExp(`data-unit-price-cents="${product.unitPriceCents}"`));
     assert.match(card, /data-purchase-type="one_time"/);
-    assert.match(card, /aria-label="[^"]*opens in a new tab[^"]*" target="_blank"/i);
+    assert.match(card, /aria-label="[^"]*Polar checkout \(opens in a new tab\)" target="_blank"/i);
+    assert.doesNotMatch(card, /buy\.stripe\.com|Stripe/i);
     assert.match(detail, new RegExp(`data-service-product="${escapeRegex(product.slug)}"`));
     assert.match(detail, new RegExp(`${escapeRegex(displayPrice)}[\\s\\S]*per service hour`, "i"));
     assert.match(detail, /One-time purchase/i);
@@ -424,12 +431,15 @@ test("service-hour catalog is clear, one-time, quantity-adjustable, and consiste
     assert.match(detail, new RegExp(`href="${escapeRegex(product.purchaseUrl)}"`));
     assert.match(detail, new RegExp(`data-unit-price-cents="${product.unitPriceCents}"`));
     assert.match(detail, /data-purchase-type="one_time"/);
-    assert.match(detail, /aria-label="[^"]*opens in a new tab[^"]*" target="_blank"/i);
+    assert.match(detail, /aria-label="[^"]*Polar checkout \(opens in a new tab\)" target="_blank"/i);
+    assert.doesNotMatch(detail, /buy\.stripe\.com|Stripe/i);
     assert.match(detail, /cancellation, rescheduling, or refund requirement/i);
   }
 
-  assert.doesNotMatch(JSON.stringify(catalog), /(?:sk|rk)_(?:live|test)_|whsec_/i);
+  assert.doesNotMatch(JSON.stringify(catalog), /(?:sk|rk)_(?:live|test)_|whsec_|polar_(?:oat|at|pat)_|buy\.stripe\.com/i);
   assert.doesNotMatch(work, /data-purchase-type="(?:subscription|recurring)"/i);
+  assert.doesNotMatch(work, /buy\.stripe\.com|Stripe/i);
+  assert.match(work, /Polar checkout/i);
   assert.match(work, /cancellation, rescheduling, or refund requirement/i);
 });
 
