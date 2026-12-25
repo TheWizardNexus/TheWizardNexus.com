@@ -43,7 +43,7 @@ test("curated ecosystem accounts for every published interface without confusing
   const urls = projects.published.map((project) => project.url);
   const stages = new Map(projects.published.map((project) => [project.slug, project.stage]));
 
-  assert.equal(projects.published.length, 17);
+  assert.equal(projects.published.length, 18);
   assert.equal(projects.publishingNext.length, 2);
   assert.equal(new Set(slugs).size, slugs.length);
   assert.equal(new Set(urls).size, urls.length);
@@ -84,38 +84,38 @@ test("technology manifest preserves all canonical sites, headers, and five publi
   }]));
   assert.deepEqual(actual, {
     "mystics-and-minds": {
-      site: "https://thewizardnexus.github.io/Mystics-and-Minds/",
+      site: "https://thewizardnexus.com/technology.html#project-mystics-and-minds",
       image: "assets/mystics-and-minds-banner.png",
       repository: null,
     },
     "arcane-os": {
-      site: "https://thewizardnexus.github.io/ARCANE-OS/",
-      image: "https://thewizardnexus.github.io/ARCANE-OS/apps/docs/assets/arcane-docs-social.png",
+      site: "https://thewizardnexus.com/technology.html#project-arcane-os",
+      image: "assets/arcane-docs-social.png",
       repository: null,
     },
     "arcane-os-sdk": {
-      site: "https://thewizardnexus.github.io/arcane-os-sdk/",
+      site: "https://github.com/TheWizardNexus/arcane-os-sdk",
       image: "assets/arcane-os-sdk-showcase-banner.png",
       repository: "https://github.com/TheWizardNexus/arcane-os-sdk",
     },
     ax: {
-      site: "https://thewizardnexus.github.io/AX/",
-      image: "https://thewizardnexus.github.io/AX/public/og.png",
+      site: "https://ax.thewizardnexus.com/",
+      image: "assets/ax-og.png",
       repository: null,
     },
     astrolabe: {
-      site: "https://thewizardnexus.github.io/Astrolabe/",
-      image: "https://thewizardnexus.github.io/Astrolabe/assets/astrolabe-readme-header.png",
+      site: "https://astrolabe.thewizardnexus.com/",
+      image: "assets/astrolabe-readme-header.png",
       repository: "https://github.com/TheWizardNexus/Astrolabe",
     },
     dbopfs: {
-      site: "https://thewizardnexus.github.io/DBOPFS/",
+      site: "https://dbopfs.thewizardnexus.com/",
       image: "assets/dbopfs-showcase-banner.png",
       repository: "https://github.com/TheWizardNexus/DBOPFS",
     },
     "dbopfs-studio": {
-      site: "https://thewizardnexus.github.io/DBOPFS-Studio/",
-      image: "https://raw.githubusercontent.com/TheWizardNexus/DBOPFS-Studio/main/assets/dbopfs-studio-readme-header.png",
+      site: "https://dbopfs-studio.thewizardnexus.com/",
+      image: "assets/dbopfs-studio-readme-header.png",
       repository: "https://github.com/TheWizardNexus/DBOPFS-Studio",
     },
     "twin-bridge": {
@@ -123,28 +123,33 @@ test("technology manifest preserves all canonical sites, headers, and five publi
       image: "assets/twins-bridge-banner.png",
       repository: "https://github.com/TheWizardNexus/bridge",
     },
+    "roshi-mcp-suite": {
+      site: "https://roshi.thewizardnexus.com/",
+      image: "assets/roshi-ecosystem-marketplace.png",
+      repository: "https://github.com/RIAEvangelist/roshi-environment-mcp",
+    },
     spellwire: {
-      site: "https://thewizardnexus.github.io/SpellWire/",
+      site: "https://spellwire.thewizardnexus.com/",
       image: "assets/spellwire-showcase-banner-v2.svg",
       repository: null,
     },
     toshokann: {
-      site: "https://thewizardnexus.github.io/Toshokann/",
+      site: "https://toshokann.thewizardnexus.com/",
       image: "assets/toshokann-showcase-banner.png",
       repository: null,
     },
     "twin-compass": {
-      site: "https://thewizardnexus.github.io/TWiN-Compass/",
+      site: "https://thewizardnexus.com/technology.html#project-twin-compass",
       image: "assets/twin-compass-readme-header.png",
       repository: null,
     },
     "life-first-framework": {
-      site: "https://riaevangelist.github.io/life-first-framework/",
+      site: "https://github.com/RIAEvangelist/life-first-framework",
       image: "assets/life-first-framework-header.png?v=20260902",
       repository: "https://github.com/RIAEvangelist/life-first-framework",
     },
     kempo: {
-      site: "https://thewizardnexus.github.io/KEMPO/",
+      site: "https://kempo.thewizardnexus.com/",
       image: "assets/kempo-header.png",
       repository: null,
     },
@@ -153,29 +158,31 @@ test("technology manifest preserves all canonical sites, headers, and five publi
       image: "assets/precrisis-header.png",
       repository: null,
     },
-    sentinel: {
-      site: "https://thewizardnexus.github.io/Sentinel/",
-      image: "https://thewizardnexus.github.io/Sentinel/public/og.png",
-      repository: null,
-    },
     scamurai: {
-      site: "https://thewizardnexus.github.io/Scamurai/",
+      site: "https://scamurai.thewizardnexus.com/",
       image: "assets/scamurai-showcase-banner.png",
       repository: null,
     },
     redress: {
-      site: "https://thewizardnexus.github.io/Redress/",
-      image: "https://thewizardnexus.github.io/Redress/public/og.png",
+      site: "https://redress.thewizardnexus.com/",
+      image: "assets/redress-og.png",
+      repository: null,
+    },
+    sentinel: {
+      site: "https://sentinel.thewizardnexus.com/",
+      image: "assets/sentinel-og.png",
       repository: null,
     },
   });
   const publicRepositories = projects.published.filter((project) => project.repositoryUrl);
-  assert.equal(publicRepositories.length, 6);
+  assert.equal(publicRepositories.length, 7);
   assert.ok(publicRepositories.every((project) => project.sourceBoundary === "Public repository"));
   await Promise.all([
     access(path.join(ROOT, "assets", "spellwire-showcase-banner-v2.svg")),
     access(path.join(ROOT, "assets", "twin-compass-readme-header.png")),
     access(path.join(ROOT, "assets", "life-first-framework-header.png")),
+    access(path.join(ROOT, "assets", "dbopfs-studio-logo.svg")),
+    access(path.join(ROOT, "assets", "roshi-ecosystem-marketplace.png")),
   ]);
 });
 
@@ -361,7 +368,7 @@ test("LinkedIn signal preserves dated per-profile boundaries without automated s
   assert.ok(Number.isSafeInteger(snapshot.organization.followers) && snapshot.organization.followers >= 0);
   assert.ok(Number.isSafeInteger(snapshot.organization.listedEmployees) && snapshot.organization.listedEmployees >= 0);
   assert.equal(snapshot.profiles.find((profile) => profile.key === "roshi").githubUrl, "https://github.com/RIAEvangelist");
-  assert.equal(snapshot.profiles.find((profile) => profile.key === "roshi").websiteUrl, "https://riaevangelist.github.io/RIAEvangelist/");
+  assert.equal(snapshot.profiles.find((profile) => profile.key === "roshi").websiteUrl, "https://roshi.thewizardnexus.com/");
   assert.doesNotMatch(JSON.stringify(snapshot), /access.?token|refresh.?token|client.?secret|member.?urn/i);
   assert.match(app, /data\/linkedin-stats\.json/);
   assert.doesNotMatch(updater, /linkedin\.com|memberFollowersCount|organizationalEntityFollowerStatistics/i);
@@ -459,7 +466,7 @@ test("the public nexus uses focused pages while preserving the complete ecosyste
   const officialTotal = history.total.toLocaleString("en-US");
 
   assert.match(readme, /assets\/twin-signal\.svg/);
-  assert.match(readme, /thewizardnexus\.github\.io\/TheWizardNexus.com/);
+  assert.match(readme, /https:\/\/thewizardnexus\.com\/technology\.html/);
   for (const pageName of ["technology.html", "practice.html", "trust.html", "people.html", "work.html", "contact.html"]) {
     assert.match(byName.get("index.html"), new RegExp(`href="${pageName}"`));
   }
@@ -467,9 +474,11 @@ test("the public nexus uses focused pages while preserving the complete ecosyste
   assert.match(byName.get("technology.html"), /id="project-grid"/);
   assert.match(byName.get("technology.html"), /All live sites remain directly available without scripts/);
   const technologyNoScript = byName.get("technology.html").match(/<noscript>([\s\S]*?)<\/noscript>/)?.[1] || "";
-  assert.equal([...technologyNoScript.matchAll(/href="https:\/\/thewizardnexus\.github\.io\/(?!TheWizardNexus\.com)/g)].length, 13);
-  assert.match(technologyNoScript, /href="https:\/\/riaevangelist\.github\.io\/life-first-framework\/"/);
+  assert.doesNotMatch(technologyNoScript, /github\.io/);
+  assert.match(technologyNoScript, /href="https:\/\/github\.com\/RIAEvangelist\/life-first-framework"/);
   assert.match(technologyNoScript, /href="https:\/\/bridge\.thewizardnexus\.com\/"/);
+  assert.match(technologyNoScript, /href="https:\/\/roshi\.thewizardnexus\.com\/"/);
+  assert.match(technologyNoScript, /href="https:\/\/toshokann\.thewizardnexus\.com\/"/);
   assert.match(technologyNoScript, /href="https:\/\/precrisis\.ai\/"/);
   assert.doesNotMatch(byName.get("ecosystem.html"), /id="project-grid"|id="project-search"|id="project-filters"/);
   assert.match(byName.get("ecosystem.html"), /How We Build/);
@@ -484,13 +493,12 @@ test("the public nexus uses focused pages while preserving the complete ecosyste
   const practiceApplications = byName.get("practice.html").match(/<section class="practice-section"[\s\S]*?<\/section>/)?.[0] || "";
   for (const servicePage of SERVICE_PAGES) assert.match(practiceApplications, new RegExp(`href="${servicePage}"`));
   assert.match(byName.get("practice.html"), /One ethical operating system[\s\S]*An AI martial art[\s\S]*KEMPO practice sequence/);
-  assert.match(byName.get("practice.html"), /href="https:\/\/thewizardnexus\.github\.io\/KEMPO\/">Open KEMPO/);
+  assert.match(byName.get("practice.html"), /href="https:\/\/kempo\.thewizardnexus\.com\/">Open KEMPO/);
   assert.doesNotMatch(byName.get("practice.html"), /<span>KEMPO<\/span>/);
   assert.match(byName.get("practice.html"), /class="ethical-system-components"[\s\S]*KEMPO \/\/ practiced judgment[\s\S]*Life First Framework[\s\S]*TWiN Compass/);
   assert.doesNotMatch(byName.get("practice.html"), /Other parts of the system/);
   assert.match(byName.get("philosophy.html"), /Life and dignity first/);
-  assert.match(byName.get("philosophy.html"), /https:\/\/thewizardnexus\.github\.io\/KEMPO\/philosophy\.html/);
-  assert.match(byName.get("philosophy.html"), /https:\/\/riaevangelist\.github\.io\/life-first-framework\//);
+  assert.match(byName.get("philosophy.html"), /https:\/\/kempo\.thewizardnexus\.com\/philosophy\.html/);
   assert.match(byName.get("philosophy.html"), /https:\/\/github\.com\/RIAEvangelist\/life-first-framework/);
   assert.match(byName.get("trust.html"), /Morals before/);
   assert.match(byName.get("trust.html"), /Accountability and repair/);
@@ -505,7 +513,7 @@ test("the public nexus uses focused pages while preserving the complete ecosyste
   assert.ok(byName.get("people.html").indexOf('class="people-bearing"') < byName.get("people.html").indexOf('class="people-section"'));
   assert.doesNotMatch(byName.get("people.html"), /<section class="mission-band"/);
   assert.match(byName.get("people.html"), /href="https:\/\/github\.com\/RIAEvangelist"/);
-  assert.match(byName.get("people.html"), /href="https:\/\/riaevangelist\.github\.io\/RIAEvangelist\/"/);
+  assert.match(byName.get("people.html"), /href="https:\/\/roshi\.thewizardnexus\.com\/"/);
   assert.match(byName.get("people.html"), /href="https:\/\/www\.linkedin\.com\/in\/turtlesallthewaydown\/"/);
   assert.match(byName.get("zen-sentry.html"), /href="https:\/\/zsf\.thewizardnexus\.com\/"/);
   assert.match(byName.get("zen-sentry.html"), /href="https:\/\/github\.com\/TheWizardNexus\/Zen-Sentry-Foundation"/);
@@ -713,16 +721,20 @@ test("the homepage leads software-first above the fold while keeping consulting 
   for (const page of ["technology.html", "practice.html", "work.html"]) assert.ok(pathways.includes(`href="${page}"`));
   assert.doesNotMatch(home, /class="team-preview-portraits"|class="portfolio-project-links"|id="project-grid"/);
   assert.match(home, /The Wizard Nexus(?: LLC)? \(TWiN\)/);
-  assert.match(mainHtml, /class="hero-launchpad"[\s\S]*PreCrisis AI[\s\S]*ARCANE OS &amp; SDK[\s\S]*KEMPO-100[\s\S]*BOSS Libraries[\s\S]*Roshi MCP Suite &amp; TWiN’s Bridge/);
-  assert.match(mainHtml, /class="home-products"[\s\S]*PreCrisis AI[\s\S]*ARCANE OS &amp; SDK[\s\S]*KEMPO-100 &amp; TWiN Compass[\s\S]*BOSS Libraries[\s\S]*Roshi MCP Suite &amp; TWiN’s Bridge[\s\S]*DBOPFS 1\.0\.0/);
+  assert.match(mainHtml, /class="hero-launchpad"[\s\S]*PreCrisis AI[\s\S]*ARCANE OS &amp; SDK[\s\S]*KEMPO-100[\s\S]*BOSS Libraries[\s\S]*Toshokann &amp; Book Studio[\s\S]*Roshi MCP Suite &amp; TWiN’s Bridge/);
+  assert.match(mainHtml, /class="home-products"[\s\S]*PreCrisis AI[\s\S]*ARCANE OS &amp; SDK[\s\S]*KEMPO-100 &amp; TWiN Compass[\s\S]*BOSS Libraries[\s\S]*Roshi MCP Suite &amp; TWiN’s Bridge[\s\S]*DBOPFS 1\.0\.0[\s\S]*Toshokann Book Studio/);
   for (const url of [
     "https://precrisis.ai/",
-    "https://thewizardnexus.github.io/ARCANE-OS/",
-    "https://thewizardnexus.github.io/KEMPO/",
+    "technology.html#project-arcane-os",
+    "https://kempo.thewizardnexus.com/",
     "https://bosslibraries.com/",
+    "https://roshi.thewizardnexus.com/",
     "https://bridge.thewizardnexus.com/",
-    "https://thewizardnexus.github.io/DBOPFS/",
+    "https://dbopfs.thewizardnexus.com/",
+    "https://toshokann.thewizardnexus.com/",
   ]) assert.ok(mainHtml.includes(`href="${url}"`), `homepage should expose direct product CTA ${url}`);
+  assert.doesNotMatch(mainHtml, /github\.io/);
+  assert.doesNotMatch(mainHtml, /26 local MCP servers/);
   assert.ok(mainHtml.indexOf('class="hero-launchpad"') < mainHtml.indexOf('class="home-products"'));
   assert.ok(mainHtml.indexOf('class="home-products"') < mainHtml.indexOf('class="home-mission'));
   assert.ok(mainHtml.indexOf('class="home-products"') < mainHtml.indexOf('href="work.html"'));
@@ -766,8 +778,8 @@ test("the rebrand uses approved assets and requested profiles without excluded c
     "https://www.linkedin.com/in/johannazollmann/",
     "https://www.linkedin.com/in/turtlesallthewaydown/",
   ]) assert.match(people, new RegExp(profile.replace(/[.*+?^$()|[\]\\]/g, "\\$&")));
-  assert.match(people, /https:\/\/riaevangelist\.github\.io\/RIAEvangelist\//);
-  assert.match(contact, /https:\/\/riaevangelist\.github\.io\/RIAEvangelist\//);
+  assert.match(people, /https:\/\/roshi\.thewizardnexus\.com\//);
+  assert.match(contact, /https:\/\/roshi\.thewizardnexus\.com\//);
   for (const asset of [
     "wizard-nexus-logo.png",
     "wizard-nexus-logo-premium.png",

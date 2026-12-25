@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <title>DBOPFS Studio</title>
+  <g stroke="#ddb85e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="28" y="28" width="200" height="200" rx="34" fill="#07111e" stroke="#73b7b1" stroke-opacity="0.7"/>
+    <path d="M74 114V62Q74 54 82 54H148L188 94V192Q188 200 180 200H82Q74 200 74 192V114Z"/>
+    <path d="M148 54V86Q148 94 156 94H188Z" fill="#73b7b1"/>
+    <ellipse cx="131" cy="122" rx="44" ry="12"/>
+    <ellipse cx="131" cy="150" rx="44" ry="12"/>
+    <ellipse cx="131" cy="178" rx="44" ry="12"/>
+  </g>
+  <circle cx="182" cy="182" r="26" fill="#0b1a2e" stroke="#ddb85e" stroke-width="5"/>
+  <path d="M170 182h24M182 170v24" stroke="#73b7b1" stroke-width="5" stroke-linecap="round"/>
+</svg>

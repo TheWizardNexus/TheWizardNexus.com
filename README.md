@@ -19,9 +19,9 @@
 
 <!-- profile-telemetry-counts:start -->
 <p align="center">
-  <strong>17 published project sites · 89 mapped ecosystem points · 214 relationships · 12 public repositories</strong><br>
+  <strong>18 published project sites · 89 mapped ecosystem points · 214 relationships · 12 public repositories</strong><br>
   <sub><strong>226 official npm range downloads</strong> from January 1, 2026 through December 23, 2026 · npm-stat is an optional comparison only</sub><br>
-  <a href="https://thewizardnexus.github.io/TheWizardNexus.com/technology.html"><strong>Navigate the live TWiN technology directory →</strong></a>
+  <a href="https://thewizardnexus.com/technology.html"><strong>Navigate the live TWiN technology directory →</strong></a>
 </p>
 <!-- profile-telemetry-counts:end -->
 
@@ -55,7 +55,8 @@ The live homepage ([`thewizardnexus.com`](https://thewizardnexus.com/), source [
 - **BOSS Libraries** ([`bosslibraries.com`](https://bosslibraries.com/)) — 500-record AI business operator library.
 - **Sentinel** ([`sentinel.thewizardnexus.com`](https://sentinel.thewizardnexus.com/)) — provenance-first, non-discoverable investigative intelligence.
 - **Redress** ([`redress.thewizardnexus.com`](https://redress.thewizardnexus.com/)) — source-grounded legal-practice workbench.
-- **TWiN's Bridge & Roshi Local MCP Suite** — live Chrome Web Store extension ([`bridge.thewizardnexus.com`](https://bridge.thewizardnexus.com/)), **31+ standalone local-first Roshi MCP servers** ([documentation](https://riaevangelist.github.io/roshi-environment-mcp/)), and the staged Environment Storefront ([`roshi.thewizardnexus.com`](https://roshi.thewizardnexus.com/), currently staged ahead of Polar SKU cutover). Dual-licensed under `AGPL-3.0` (open non-commercial) with Commercial Licenses & Support held exclusively by The Wizard Nexus LLC.
+- **TWiN's Bridge & Roshi Local MCP Suite** — live Chrome Web Store extension ([`bridge.thewizardnexus.com`](https://bridge.thewizardnexus.com/)), **31+ standalone local-first Roshi MCP servers**, and the unified Environment Storefront ([`roshi.thewizardnexus.com`](https://roshi.thewizardnexus.com/)). Dual-licensed under `AGPL-3.0` / `MIT` (open non-commercial / MIT) with Commercial Licenses & Support via Polar held exclusively by The Wizard Nexus LLC.
+- **Toshokann Book Studio ("Book Writer")** ([`toshokann.thewizardnexus.com`](https://toshokann.thewizardnexus.com/)) — local-first knowledge foundation featuring the Guided Interview Engine, Book Cover Studio (front, spine, and back blurb), Photo Import & Retouch Studio, and Final Copy & Print Export.
 - **Dual-licensed & public developer foundations** — **ARCANE OS & SDK** (`AGPL-3.0` / `PolyForm Noncommercial 1.0.0`, commercial licensing by TWiN LLC), **DBOPFS** (`1.0.0`), **TWiN Compass** (`1.0.0`), and **KEMPO-100** AI judgment benchmark.
 
 The [Technology directory](https://thewizardnexus.com/technology.html) and [Ecosystem map](https://thewizardnexus.com/ecosystem.html) link all public project sites across four pathways and render project-owned header art, a project-specific commissioned banner, or—where neither is available—the project’s GitHub repository card. A repository link appears only where the source repository is public.
@@ -72,8 +73,8 @@ A public interface does not automatically mean public source, production readine
 
 - [Practice](https://thewizardnexus.com/practice.html) — PreCrisis, KEMPO, and the disciplines behind earlier action.
 - [Philosophy](https://thewizardnexus.com/philosophy.html) — KEMPO, Life First, and the moral commitments governing consequential work.
-- [KEMPO philosophy](https://thewizardnexus.github.io/KEMPO/philosophy.html) — the full public philosophy of practiced judgment under pressure.
-- [Life First Framework](https://riaevangelist.github.io/life-first-framework/) — an open working framework for life, dignity, agency, accountability, and repair ([repository](https://github.com/RIAEvangelist/life-first-framework)).
+- [KEMPO philosophy](https://kempo.thewizardnexus.com/philosophy.html) — the full public philosophy of practiced judgment under pressure.
+- [Life First Framework](https://github.com/RIAEvangelist/life-first-framework) — an open working framework for life, dignity, agency, accountability, and repair ([repository](https://github.com/RIAEvangelist/life-first-framework)).
 - [Trust](https://thewizardnexus.com/trust.html) — accountable decisions, evidence, privacy, maturity, source boundaries, and repair.
 - [Zen Sentry Foundation](https://zsf.thewizardnexus.com/) — research, tools, partnerships, and community initiatives for protection before crisis ([repository](https://github.com/TheWizardNexus/Zen-Sentry-Foundation)).
 - [Services](https://thewizardnexus.com/work.html) — seven focused paths with clear one-time service-hour pricing, adjustable 1–20 hour checkout, and a discuss-pricing route.
@@ -83,7 +84,7 @@ A public interface does not automatically mean public source, production readine
 - [Johanna “JZ” Zollmann on LinkedIn](https://www.linkedin.com/in/johannazollmann/)
 - [Roshi on LinkedIn](https://www.linkedin.com/in/turtlesallthewaydown/)
 - [Roshi on GitHub](https://github.com/RIAEvangelist)
-- [Roshi’s website](https://riaevangelist.github.io/RIAEvangelist/)
+- [Roshi’s website](https://roshi.thewizardnexus.com/)
 - [Meet the team](https://thewizardnexus.com/people.html)
 
 ## This repository
@@ -99,7 +100,7 @@ npm ci --ignore-scripts --no-audit --no-fund
 npm start
 ```
 
-Open [localhost:8080](http://localhost:8080). This development command uses the Arcane SDK's HTTP mode on localhost, where browsers provide the secure context needed for local storage and service workers. `npm run dev` selects the SDK's HTTPS development mode and requires the local certificate configuration described in the [Arcane SDK documentation](https://thewizardnexus.github.io/arcane-os-sdk/).
+Open [localhost:8080](http://localhost:8080). This development command uses the Arcane SDK's HTTP mode on localhost, where browsers provide the secure context needed for local storage and service workers. `npm run dev` selects the SDK's HTTPS development mode and requires the local certificate configuration described in the [Arcane SDK documentation](https://github.com/TheWizardNexus/arcane-os-sdk#readme).
 
 This application lives directly at its repository root. Keep your existing server pointed at this checkout. The SDK-generated `arcane.webmanifest`, `arcane-pwa.mjs`, `arcane-sw.js`, and `arcane-offline.json` are committed alongside the pages, so pulling the repository supplies the offline files. The SDK is supplied by its installed `node_modules/arcane-os` paths. Keep application files at the repository root, with no root `arcane/` or internal `apps/<appname>/` directory and no redirects recreating those paths. Install the exact SDK dependency tree on initial setup and when the committed dependency changes:
 

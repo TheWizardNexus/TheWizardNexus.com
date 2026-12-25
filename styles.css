@@ -106,7 +106,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .site-header::before {
   position: absolute;
   right: 100%;
-  left: calc((100vw - 100%) / -2);
+  left: calc((100% - 100%) / -2);
   bottom: -1px;
   height: 1px;
   background: var(--line);
@@ -114,7 +114,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 }
 .site-header::after {
   position: absolute;
-  right: calc((100vw - 100%) / -2);
+  right: calc((100% - 100%) / -2);
   left: 100%;
   bottom: -1px;
   height: 1px;
@@ -603,7 +603,7 @@ h1 span, h2 span { color: var(--teal); font-weight: 450; font-style: italic; -we
 .project-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 0.85rem; background: color-mix(in srgb, var(--panel) 90%, transparent); box-shadow: 0 1.2rem 3rem rgba(0, 0, 0, 0.17); }
 .project-media { position: relative; display: block; aspect-ratio: 3 / 1; overflow: hidden; border-bottom: 1px solid var(--line); background: #06111e; }
 .project-media::after { position: absolute; inset: 0; background: linear-gradient(to top, rgba(3, 8, 18, 0.72), transparent 48%); content: ""; }
-.project-media img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; object-position: center; opacity: 0; transition: transform 300ms ease, opacity 160ms ease; }
+.project-media img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; object-position: center; opacity: 1; transition: transform 300ms ease, opacity 160ms ease; }
 
 .project-media.image-loaded img { opacity: 1; }
 .project-card:hover .project-media { background: #0a1930; }
@@ -1454,6 +1454,8 @@ body[data-page="people"] .page-next { margin-bottom: clamp(3.5rem, 6vw, 6rem); p
 }
 
 @media (max-width: 38rem) {
+  .site-header::before,
+  .site-header::after { display: none; }
   .site-header { flex-direction: row; }
   .js .menu-button { display: inline-flex; align-items: center; }
   #primary-navigation {
@@ -1660,6 +1662,20 @@ body[data-page="people"] .page-next { margin-bottom: clamp(3.5rem, 6vw, 6rem); p
   .linkedin-summary .button { width: 100%; }
   .linkedin-page-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .linkedin-page-metrics p { min-height: 7rem; }
+  .filter-pills {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+    width: 100%;
+  }
+  .filter-pills button {
+    min-height: 2.75rem;
+    padding: 0.55rem 0.75rem;
+    font-size: 0.875rem;
+    width: 100%;
+    text-align: center;
+  }
+  .filter-pills button:first-child { grid-column: 1 / -1; }
   .chart-frame,
   .chart-frame canvas { min-height: 17rem; height: 17rem; }
 }
@@ -2448,6 +2464,73 @@ body .dojo-callout > div:last-child > p { margin: 0; }
 .philosophy-instrument-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; margin-top: 2rem; }
 .philosophy-instrument-grid > article { display: flex; flex-direction: column; gap: 1.15rem; padding: 1.5rem; border: 1px solid var(--line-strong); border-radius: .85rem; color: #eaf1f4; }
 .philosophy-instrument-grid .instrument-identity span { color: #dfc37c; font: 400 1.45rem/1.2 Georgia, serif; }
+
+.page-hero-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1.15rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--panel-strong) 88%, transparent);
+  overflow: hidden;
+  max-width: 100%;
+}
+.page-hero-banner-logo {
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: 0 0 auto;
+  object-fit: contain;
+  border-radius: 0.4rem;
+}
+.page-hero-banner-art {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 3.1rem;
+  width: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 0.45rem;
+}
+.project-logo-badge {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid rgba(223, 195, 124, 0.55);
+  border-radius: 999px;
+  background: rgba(6, 17, 30, 0.88);
+  color: #edf1fa;
+  font: 700 0.875rem/1.2 var(--sans);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+}
+.project-logo-badge img {
+  width: 1.5rem;
+  height: 1.5rem;
+  object-fit: contain;
+  flex: 0 0 auto;
+  opacity: 1;
+}
+html-import[data-arcane-pwa-install] {
+  inset-block-start: auto;
+  inset-block-end: 1rem;
+  inset-inline-end: 1rem;
+}
+@media (max-width: 38rem) {
+  .page-hero-banner-art { height: 2.4rem; }
+  html-import[data-arcane-pwa-install] {
+    inset-block-start: auto;
+    inset-block-end: 0.75rem;
+    inset-inline: 0.75rem;
+    width: auto;
+    max-width: none;
+  }
+}
 .philosophy-instrument-grid h3 { margin: 0; font: 400 1.5rem/1.25 Georgia, serif; color: #f1eee4; }
 .philosophy-instrument-grid p { margin: 0; color: #dce5ef; font-size: 1rem; }
 .instrument-boundary { border-top: 1px solid #dfc37c66; padding-top: 1.15rem; }

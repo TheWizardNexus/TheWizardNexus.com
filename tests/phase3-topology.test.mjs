@@ -15,10 +15,13 @@ test('technology.html keeps focused engineering Tools framing while linking Redr
     assert.match(techModels, /https:\/\/bosslibraries\.com\//);
     assert.match(techModels, /https:\/\/sentinel\.thewizardnexus\.com\//);
     assert.match(techModels, /https:\/\/redress\.thewizardnexus\.com\//);
+    assert.match(techModels, /https:\/\/toshokann\.thewizardnexus\.com\//);
+    assert.match(techModels, /Book Studio/);
     assert.match(techModels, /31\+ Roshi MCP servers/);
     assert.match(techModels, /https:\/\/roshi\.thewizardnexus\.com\//);
     assert.match(techModels, /Commercial Licenses &amp; Support via Polar/);
     assert.match(techModels, /AGPL-3\.0/);
+    assert.doesNotMatch(techModels, /github\.io/);
 
     // Ensure technical Tools page does not embed individual MCP SKU storefront checkout cards.
     assert.doesNotMatch(techModels, /standalone-roshi-ftr-mcp|polar\.sh\/checkout/i);

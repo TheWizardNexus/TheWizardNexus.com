@@ -175,11 +175,19 @@ function renderProjectCard(project) {
     : "";
   const links = [storeLink, repository].filter(Boolean).join("");
 
-  return `<article class="project-card" data-project-slug="${escapeHtml(project.slug)}" data-accent="${escapeHtml(project.accent)}">
+  const mediaBadge = project.slug === "dbopfs"
+    ? '<span class="dbopfs-banner-brand" aria-hidden="true"><img class="dbopfs-banner-logo" src="assets/dbopfs-logo.svg" alt=""><span class="dbopfs-banner-name">DBOPFS</span><span class="dbopfs-banner-subtitle">A browser-native database,<br>written in files.</span><span class="dbopfs-banner-signature">THE WIZARD NEXUS</span></span>'
+    : project.slug === "dbopfs-studio"
+      ? '<span class="project-logo-badge" aria-hidden="true"><img src="assets/dbopfs-studio-logo.svg" width="28" height="28" alt=""><span>DBOPFS Studio</span></span>'
+      : project.slug === "twin-bridge"
+        ? '<span class="project-logo-badge" aria-hidden="true"><img src="assets/twin-bridge-logo.png" width="28" height="28" alt=""><span>TWiN’s Bridge</span></span>'
+        : "";
+
+  return `<article class="project-card" id="project-${escapeHtml(project.slug)}" data-project-slug="${escapeHtml(project.slug)}" data-accent="${escapeHtml(project.accent)}">
       <div class="project-media">
         <span class="image-fallback">${escapeHtml(project.name)}</span>
-        <img class="banner-art" src="${escapeHtml(project.image)}" alt="" loading="lazy">
-        ${project.slug === "dbopfs" ? '<span class="dbopfs-banner-brand" aria-hidden="true"><img class="dbopfs-banner-logo" src="assets/dbopfs-logo.svg" alt=""><span class="dbopfs-banner-name">DBOPFS</span><span class="dbopfs-banner-subtitle">A browser-native database,<br>written in files.</span><span class="dbopfs-banner-signature">THE WIZARD NEXUS</span></span>' : ""}
+        <img class="banner-art" src="${escapeHtml(project.image)}" alt="">
+        ${mediaBadge}
       </div>
       <div class="project-body">
         <p class="project-relationship">${escapeHtml(project.relationship || project.category)}</p>
@@ -192,7 +200,7 @@ function renderProjectCard(project) {
     </article>`;
 }
 
-const projectDisplayOrder = ["ax","astrolabe","arcane-os","arcane-os-sdk","twin-bridge","precrisis","twin-compass","kempo","life-first-framework","toshokann","spellwire","scamurai","dbopfs","dbopfs-studio","redress","sentinel","mystics-and-minds"];
+const projectDisplayOrder = ["ax","astrolabe","arcane-os","arcane-os-sdk","twin-bridge","roshi-mcp-suite","precrisis","twin-compass","kempo","life-first-framework","toshokann","spellwire","scamurai","dbopfs","dbopfs-studio","redress","sentinel","mystics-and-minds"];
 
 function renderProjects() {
   const grid = document.querySelector("#project-grid");

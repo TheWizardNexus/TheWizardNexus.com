@@ -22,12 +22,14 @@ const PERIODS = [
 ];
 
 const curatedHomepages = new Map([
-  ["Astrolabe", "https://thewizardnexus.github.io/Astrolabe/"],
-  ["arcane-os-sdk", "https://thewizardnexus.github.io/arcane-os-sdk/"],
+  ["Astrolabe", "https://astrolabe.thewizardnexus.com/"],
+  ["arcane-os-sdk", "https://github.com/TheWizardNexus/arcane-os-sdk"],
   ["bridge", "https://bridge.thewizardnexus.com/"],
-  ["DBOPFS", "https://thewizardnexus.github.io/DBOPFS/"],
-  ["DBOPFS-Studio", "https://thewizardnexus.github.io/DBOPFS-Studio/"],
-  ["TheWizardNexus", "https://thewizardnexus.github.io/TheWizardNexus/"],
+  ["DBOPFS", "https://dbopfs.thewizardnexus.com/"],
+  ["DBOPFS-Studio", "https://dbopfs-studio.thewizardnexus.com/"],
+  ["TheWizardNexus", "https://thewizardnexus.com/"],
+  ["TheWizardNexus.com", "https://thewizardnexus.com/"],
+  ["Zen-Sentry-Foundation", "https://zsf.thewizardnexus.com/"],
 ]);
 
 const curatedDescriptions = new Map([
@@ -536,7 +538,7 @@ const readmeSummary = `${readmeStart}
 <p align="center">
   <strong>${projects.published.length} published project sites · ${projects.mapSnapshot.points} mapped ecosystem points · ${projects.mapSnapshot.relationships} relationships · ${repoSnapshot.counts.total} public repositories</strong><br>
   <sub><strong>${fullNumber(historySnapshot.total)} official npm range downloads</strong> from ${longDate(historySnapshot.period.availableFrom)} through ${longDate(historySnapshot.period.availableUntil)} · npm-stat is an optional comparison only</sub><br>
-  <a href="https://thewizardnexus.github.io/TheWizardNexus.com/technology.html"><strong>Navigate the live TWiN technology directory →</strong></a>
+  <a href="https://thewizardnexus.com/technology.html"><strong>Navigate the live TWiN technology directory →</strong></a>
 </p>
 ${readmeEnd}`;
 const updatedReadme = readme.replace(readmePattern, readmeSummary);
