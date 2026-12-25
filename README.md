@@ -1,18 +1,18 @@
 <p align="center">
-  <a href="https://thewizardnexus.github.io/TheWizardNexus.com/">
+  <a href="https://thewizardnexus.com/">
     <img src="assets/wizard-nexus-banner.png" width="100%" alt="Many roads. One mission. Hard systems. Human stakes.">
   </a>
 </p>
 <h3 align="center">Human-centered systems for earlier, accountable action.</h3>
 
 <p align="center">
-  <a href="https://thewizardnexus.github.io/TheWizardNexus.com/"><img alt="Website" src="https://img.shields.io/badge/Website-TheWizardNexus.com-169DDA?style=for-the-badge"></a>
+  <a href="https://thewizardnexus.com/"><img alt="Website" src="https://img.shields.io/badge/Website-TheWizardNexus.com-169DDA?style=for-the-badge"></a>
   <a href="https://github.com/TheWizardNexus"><img alt="TWiN on GitHub" src="https://img.shields.io/badge/GitHub-TheWizardNexus-0B2038?style=for-the-badge&logo=github&logoColor=white"></a>
-  <a href="https://thewizardnexus.github.io/TheWizardNexus.com/contact.html"><img alt="Contact The Wizard Nexus" src="https://img.shields.io/badge/Contact-The_dojo_is_open-F0C050?style=for-the-badge"></a>
+  <a href="https://thewizardnexus.com/contact.html"><img alt="Contact The Wizard Nexus" src="https://img.shields.io/badge/Contact-The_dojo_is_open-F0C050?style=for-the-badge"></a>
 </p>
 
 <p align="center">
-  <a href="https://thewizardnexus.github.io/TheWizardNexus.com/signal.html">
+  <a href="https://thewizardnexus.com/signal.html">
     <img src="assets/twin-signal.svg" width="100%" alt="The Wizard Nexus public signal showing project, ecosystem, repository, and package telemetry">
   </a>
 </p>
@@ -26,15 +26,15 @@
 <!-- profile-telemetry-counts:end -->
 
 <p align="center">
-  <a href="https://thewizardnexus.github.io/TheWizardNexus.com/technology.html">Technology</a> ·
-  <a href="https://thewizardnexus.github.io/TheWizardNexus.com/ecosystem.html">Ecosystem</a> ·
-  <a href="https://thewizardnexus.github.io/TheWizardNexus.com/practice.html">Practice</a> ·
-  <a href="https://thewizardnexus.github.io/KEMPO/philosophy.html">Philosophy</a> ·
-  <a href="https://thewizardnexus.github.io/TheWizardNexus.com/trust.html">Trust</a> ·
-  <a href="https://thewizardnexus.github.io/TheWizardNexus.com/people.html">People</a> ·
+  <a href="https://thewizardnexus.com/technology.html">Technology</a> ·
+  <a href="https://thewizardnexus.com/ecosystem.html">Ecosystem</a> ·
+  <a href="https://thewizardnexus.com/practice.html">Practice</a> ·
+  <a href="https://thewizardnexus.com/philosophy.html">Philosophy</a> ·
+  <a href="https://thewizardnexus.com/trust.html">Trust</a> ·
+  <a href="https://thewizardnexus.com/people.html">People</a> ·
   <a href="https://zsf.thewizardnexus.com/">Zen Sentry</a> ·
-  <a href="https://thewizardnexus.github.io/TheWizardNexus.com/work.html">Services</a> ·
-  <a href="https://thewizardnexus.github.io/TheWizardNexus.com/contact.html">Contact</a>
+  <a href="https://thewizardnexus.com/work.html">Services</a> ·
+  <a href="https://thewizardnexus.com/contact.html">Contact</a>
 </p>
 
 ## The mission
@@ -49,25 +49,34 @@ TWiN is a **woman-led, Veteran-founded, clinically informed team** founded by **
 
 ## Technology and public source
 
-The homepage ([`index.html`](index.html)) leads software-first above the fold with the **Flagship Software Stack** (`#software-products`: **PreCrisis AI**, **ARCANE OS & SDK**, **KEMPO-100**, **BOSS Libraries**, and **Roshi MCP Suite & TWiN's Bridge**), while consulting services remain secondary. The [Technology directory](https://thewizardnexus.github.io/TheWizardNexus.com/technology.html) and [Ecosystem map](https://thewizardnexus.github.io/TheWizardNexus.com/ecosystem.html) link the public project sites across four pathways and render project-owned header art, a project-specific commissioned banner, or—where neither is available—the project’s GitHub repository card. A repository link appears only where the source repository is public.
+The live homepage ([`thewizardnexus.com`](https://thewizardnexus.com/), source [`index.html`](index.html)) leads software-first above the fold with the **Flagship Software Stack** (`#software-products`), while consulting services remain secondary:
+
+- **PreCrisis AI** ([`precrisis.ai`](https://precrisis.ai/)) — local-first behavioral-health early awareness and intervention continuity.
+- **BOSS Libraries** ([`bosslibraries.com`](https://bosslibraries.com/)) — 500-record AI business operator library.
+- **Sentinel** ([`sentinel.thewizardnexus.com`](https://sentinel.thewizardnexus.com/)) — provenance-first, non-discoverable investigative intelligence.
+- **Redress** ([`redress.thewizardnexus.com`](https://redress.thewizardnexus.com/)) — source-grounded legal-practice workbench.
+- **TWiN's Bridge & Roshi Local MCP Suite** — live Chrome Web Store extension ([`bridge.thewizardnexus.com`](https://bridge.thewizardnexus.com/)), **31+ standalone local-first Roshi MCP servers** ([documentation](https://riaevangelist.github.io/roshi-environment-mcp/)), and the staged Environment Storefront ([`roshi.thewizardnexus.com`](https://roshi.thewizardnexus.com/), currently staged ahead of Polar SKU cutover). Dual-licensed under `AGPL-3.0` (open non-commercial) with Commercial Licenses & Support held exclusively by The Wizard Nexus LLC.
+- **Dual-licensed & public developer foundations** — **ARCANE OS & SDK** (`AGPL-3.0` / `PolyForm Noncommercial 1.0.0`, commercial licensing by TWiN LLC), **DBOPFS** (`1.0.0`), **TWiN Compass** (`1.0.0`), and **KEMPO-100** AI judgment benchmark.
+
+The [Technology directory](https://thewizardnexus.com/technology.html) and [Ecosystem map](https://thewizardnexus.com/ecosystem.html) link all public project sites across four pathways and render project-owned header art, a project-specific commissioned banner, or—where neither is available—the project’s GitHub repository card. A repository link appears only where the source repository is public.
 
 - [The Wizard Nexus on GitHub](https://github.com/TheWizardNexus)
 - [Roshi on GitHub](https://github.com/RIAEvangelist)
-- [Complete public source atlas](https://thewizardnexus.github.io/TheWizardNexus.com/code.html)
-- [Measured public signal](https://thewizardnexus.github.io/TheWizardNexus.com/signal.html)
-- [Dated LinkedIn signal](https://thewizardnexus.github.io/TheWizardNexus.com/linkedin-signal.html)
+- [Complete public source atlas](https://thewizardnexus.com/code.html)
+- [Measured public signal](https://thewizardnexus.com/signal.html)
+- [Dated LinkedIn signal](https://thewizardnexus.com/linkedin-signal.html)
 
 A public interface does not automatically mean public source, production readiness, clinical validation, or authorization for consequential use. The site labels those boundaries directly. Crawl metadata is declared in [`robots.txt`](robots.txt) and [`sitemap.xml`](sitemap.xml) (20 canonical indexable pages, with `noindex` on [`404.html`](404.html) and [`zen-sentry-foundation/index.html`](zen-sentry-foundation/index.html)).
 
 ## Practice, foundation, and services
 
-- [Practice](https://thewizardnexus.github.io/TheWizardNexus.com/practice.html) — PreCrisis, KEMPO, and the disciplines behind earlier action.
-- [Philosophy](https://thewizardnexus.github.io/TheWizardNexus.com/philosophy.html) — KEMPO, Life First, and the moral commitments governing consequential work.
+- [Practice](https://thewizardnexus.com/practice.html) — PreCrisis, KEMPO, and the disciplines behind earlier action.
+- [Philosophy](https://thewizardnexus.com/philosophy.html) — KEMPO, Life First, and the moral commitments governing consequential work.
 - [KEMPO philosophy](https://thewizardnexus.github.io/KEMPO/philosophy.html) — the full public philosophy of practiced judgment under pressure.
 - [Life First Framework](https://riaevangelist.github.io/life-first-framework/) — an open working framework for life, dignity, agency, accountability, and repair ([repository](https://github.com/RIAEvangelist/life-first-framework)).
-- [Trust](https://thewizardnexus.github.io/TheWizardNexus.com/trust.html) — accountable decisions, evidence, privacy, maturity, source boundaries, and repair.
+- [Trust](https://thewizardnexus.com/trust.html) — accountable decisions, evidence, privacy, maturity, source boundaries, and repair.
 - [Zen Sentry Foundation](https://zsf.thewizardnexus.com/) — research, tools, partnerships, and community initiatives for protection before crisis ([repository](https://github.com/TheWizardNexus/Zen-Sentry-Foundation)).
-- [Services](https://thewizardnexus.github.io/TheWizardNexus.com/work.html) — seven focused paths with clear one-time service-hour pricing, adjustable 1–20 hour checkout, and a discuss-pricing route.
+- [Services](https://thewizardnexus.com/work.html) — seven focused paths with clear one-time service-hour pricing, adjustable 1–20 hour checkout, and a discuss-pricing route.
 
 ## People
 
@@ -75,7 +84,7 @@ A public interface does not automatically mean public source, production readine
 - [Roshi on LinkedIn](https://www.linkedin.com/in/turtlesallthewaydown/)
 - [Roshi on GitHub](https://github.com/RIAEvangelist)
 - [Roshi’s website](https://riaevangelist.github.io/RIAEvangelist/)
-- [Meet the team](https://thewizardnexus.github.io/TheWizardNexus.com/people.html)
+- [Meet the team](https://thewizardnexus.com/people.html)
 
 ## This repository
 
@@ -118,7 +127,7 @@ Verify the repository locally using the same checks as CI:
 node --check app.js
 node --check scripts/telemetry-quality.mjs
 node --check scripts/update-profile-data.mjs
-node --test tests/root-site.test.mjs tests/profile-site.test.mjs tests/contact-policy.test.mjs
+node --test tests/root-site.test.mjs tests/profile-site.test.mjs tests/contact-policy.test.mjs tests/phase3-topology.test.mjs
 node scripts/copy-site.mjs
 node --test tests/published-site.test.mjs
 ```
@@ -133,5 +142,5 @@ DBOPFS also stores the contact ledger in the current browser: at least 15 minute
 
 <p align="center">
   <strong>The dojo is open.</strong><br>
-  <a href="https://thewizardnexus.github.io/TheWizardNexus.com/contact.html">Start a conversation →</a>
+  <a href="https://thewizardnexus.com/contact.html">Start a conversation →</a>
 </p>
