@@ -85,47 +85,47 @@ test("technology manifest preserves all canonical sites, headers, and five publi
   assert.deepEqual(actual, {
     "mystics-and-minds": {
       site: "https://thewizardnexus.com/technology.html#project-mystics-and-minds",
-      image: "assets/mystics-and-minds-banner.png",
+      image: "assets/mystics-and-minds-banner.webp",
       repository: null,
     },
     "arcane-os": {
       site: "https://thewizardnexus.com/technology.html#project-arcane-os",
-      image: "assets/arcane-docs-social.png",
+      image: "assets/arcane-docs-social.webp",
       repository: null,
     },
     "arcane-os-sdk": {
       site: "https://github.com/TheWizardNexus/arcane-os-sdk",
-      image: "assets/arcane-os-sdk-showcase-banner.png",
+      image: "assets/arcane-os-sdk-showcase-banner.webp",
       repository: "https://github.com/TheWizardNexus/arcane-os-sdk",
     },
     ax: {
       site: "https://ax.thewizardnexus.com/",
-      image: "assets/ax-og.png",
+      image: "assets/ax-og.webp",
       repository: null,
     },
     astrolabe: {
       site: "https://astrolabe.thewizardnexus.com/",
-      image: "assets/astrolabe-readme-header.png",
+      image: "assets/astrolabe-readme-header.webp",
       repository: "https://github.com/TheWizardNexus/Astrolabe",
     },
     dbopfs: {
       site: "https://dbopfs.thewizardnexus.com/",
-      image: "assets/dbopfs-showcase-banner.png",
+      image: "assets/dbopfs-showcase-banner.webp",
       repository: "https://github.com/TheWizardNexus/DBOPFS",
     },
     "dbopfs-studio": {
       site: "https://dbopfs-studio.thewizardnexus.com/",
-      image: "assets/dbopfs-studio-readme-header.png",
+      image: "assets/dbopfs-studio-readme-header.webp",
       repository: "https://github.com/TheWizardNexus/DBOPFS-Studio",
     },
     "twin-bridge": {
       site: "https://bridge.thewizardnexus.com/",
-      image: "assets/twins-bridge-banner.png",
+      image: "assets/twins-bridge-banner.webp",
       repository: "https://github.com/TheWizardNexus/bridge",
     },
     "roshi-mcp-suite": {
       site: "https://roshi.thewizardnexus.com/",
-      image: "assets/roshi-ecosystem-marketplace.png",
+      image: "assets/roshi-ecosystem-marketplace.webp",
       repository: "https://github.com/RIAEvangelist/roshi-environment-mcp",
     },
     spellwire: {
@@ -135,42 +135,42 @@ test("technology manifest preserves all canonical sites, headers, and five publi
     },
     toshokann: {
       site: "https://toshokann.thewizardnexus.com/",
-      image: "assets/toshokann-showcase-banner.png",
+      image: "assets/toshokann-showcase-banner.webp",
       repository: null,
     },
     "twin-compass": {
       site: "https://thewizardnexus.com/technology.html#project-twin-compass",
-      image: "assets/twin-compass-readme-header.png",
+      image: "assets/twin-compass-readme-header.webp",
       repository: null,
     },
     "life-first-framework": {
       site: "https://github.com/RIAEvangelist/life-first-framework",
-      image: "assets/life-first-framework-header.png?v=20260902",
+      image: "assets/life-first-framework-header.webp?v=20260902",
       repository: "https://github.com/RIAEvangelist/life-first-framework",
     },
     kempo: {
       site: "https://kempo.thewizardnexus.com/",
-      image: "assets/kempo-header.png",
+      image: "assets/kempo-header.webp",
       repository: null,
     },
     precrisis: {
       site: "https://precrisis.ai/",
-      image: "assets/precrisis-header.png",
+      image: "assets/precrisis-header.webp",
       repository: null,
     },
     scamurai: {
       site: "https://scamurai.thewizardnexus.com/",
-      image: "assets/scamurai-showcase-banner.png",
+      image: "assets/scamurai-showcase-banner.webp",
       repository: null,
     },
     redress: {
       site: "https://redress.thewizardnexus.com/",
-      image: "assets/redress-og.png",
+      image: "assets/redress-og.webp",
       repository: null,
     },
     sentinel: {
       site: "https://sentinel.thewizardnexus.com/",
-      image: "assets/sentinel-og.png",
+      image: "assets/sentinel-og.webp",
       repository: null,
     },
   });
@@ -507,8 +507,8 @@ test("the public nexus uses focused pages while preserving the complete ecosyste
   assert.doesNotMatch(byName.get("trust.html"), /The ecosystem directory pairs each published interface/);
   assert.match(byName.get("people.html"), /Johanna “JZ” Zollmann, LCSW/);
   assert.match(byName.get("people.html"), /assets\/johanna-portrait\.jpg/);
-  assert.match(byName.get("people.html"), /assets\/roshi-portrait\.png/);
-  assert.match(byName.get("people.html"), /assets\/wizard-nexus-logo\.png(?:\?v=\d{8}[a-z0-9-]*)?"/);
+  assert.match(byName.get("people.html"), /assets\/roshi-portrait\.webp/);
+  assert.match(byName.get("people.html"), /assets\/wizard-nexus-logo\.webp(?:\?v=\d{8}[a-z0-9-]*)?"/);
   assert.match(byName.get("people.html"), /class="people-bearing"[\s\S]*The shared bearing[\s\S]*Earlier human connection is the point\./);
   assert.ok(byName.get("people.html").indexOf('class="people-bearing"') < byName.get("people.html").indexOf('class="people-section"'));
   assert.doesNotMatch(byName.get("people.html"), /<section class="mission-band"/);
@@ -525,7 +525,7 @@ test("the public nexus uses focused pages while preserving the complete ecosyste
   assert.ok(byName.get("technology.html").indexOf('class="technology-paths"') < byName.get("technology.html").indexOf('class="directory-section technology-directory"'));
   assert.ok(byName.get("technology.html").indexOf('data-project-filter="map"') < byName.get("technology.html").indexOf('data-project-filter="guide"'));
   assert.match(byName.get("index.html"), /TWiN and Zen Sentry are separate organizations/);
-  assert.match(JSON.stringify(await json("data/projects.json")), /assets\/life-first-framework-header\.png/);
+  assert.match(JSON.stringify(await json("data/projects.json")), /assets\/life-first-framework-header\.webp/);
   assert.match(byName.get("code.html"), /id="repo-grid"/);
   assert.match(byName.get("code.html"), /Public code remains available without scripts/);
   assert.match(byName.get("signal.html"), /id="npm-chart"/);
@@ -762,12 +762,12 @@ test("the rebrand uses approved assets and requested profiles without excluded c
     read("README.md"),
     readdir(path.join(ROOT, "assets")),
   ]);
-  assert.match(home, /assets\/wizard-nexus-banner\.png/);
+  assert.match(home, /assets\/wizard-nexus-banner\.webp/);
   assert.match(readme, /assets\/wizard-nexus-banner\.png/);
   assert.doesNotMatch(readme, /assets\/brand-banner\.png/);
   assert.match(home, /assets\/wizard-nexus-logo-96\.png/);
   assert.match(people, /assets\/johanna-portrait\.jpg/);
-  assert.match(people, /assets\/roshi-portrait\.png/);
+  assert.match(people, /assets\/roshi-portrait\.webp/);
   assert.match(home, /assets\/zen-sentry-logo\.jpg/);
   assert.ok(assets.includes("zen-sentry-logo.jpg"), "missing official Zen Sentry Foundation logo");
   for (const html of [people, technology, contact]) {
