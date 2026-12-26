@@ -89,9 +89,9 @@ test("technology manifest preserves all canonical live sites, headers, and zero 
   ]);
   const bySlug = Object.fromEntries(projects.published.map((project) => [project.slug, project]));
   const expectedLiveSites = {
-    "arcane-os": "https://thewizardnexus.com/arcane-os.html",
-    "arcane-os-sdk": "https://thewizardnexus.com/arcane-os-sdk.html",
-    "life-first-framework": "https://thewizardnexus.com/life-first-framework.html",
+    "arcane-os": "https://arcane-os.thewizardnexus.com/",
+    "arcane-os-sdk": "https://arcane-os-sdk.thewizardnexus.com/",
+    "life-first-framework": "https://life-first.thewizardnexus.com/",
     ax: "https://ax.thewizardnexus.com/",
     astrolabe: "https://astrolabe.thewizardnexus.com/",
     dbopfs: "https://dbopfs.thewizardnexus.com/",
@@ -398,9 +398,9 @@ test("the public nexus uses focused pages while preserving the complete ecosyste
   const technologyNoScript = byName.get("technology.html").match(/<noscript>([\s\S]*?)<\/noscript>/)?.[1] || "";
   assert.doesNotMatch(technologyNoScript, /github\.io/);
   assert.doesNotMatch(technologyNoScript, /github\.com\//);
-  assert.match(technologyNoScript, /href="life-first-framework\.html"/);
-  assert.match(technologyNoScript, /href="arcane-os\.html"/);
-  assert.match(technologyNoScript, /href="arcane-os-sdk\.html"/);
+  assert.match(technologyNoScript, /href="https:\/\/life-first\.thewizardnexus\.com\/"/);
+  assert.match(technologyNoScript, /href="https:\/\/arcane-os\.thewizardnexus\.com\/"/);
+  assert.match(technologyNoScript, /href="https:\/\/arcane-os-sdk\.thewizardnexus\.com\/"/);
   assert.match(technologyNoScript, /href="https:\/\/bosslibraries\.com\/"/);
   assert.match(technologyNoScript, /href="https:\/\/twin-compass\.thewizardnexus\.com\/"/);
   assert.match(technologyNoScript, /href="https:\/\/mystics-and-minds\.thewizardnexus\.com\/"/);
@@ -430,7 +430,7 @@ test("the public nexus uses focused pages while preserving the complete ecosyste
   assert.doesNotMatch(byName.get("practice.html"), /Other parts of the system/);
   assert.match(byName.get("philosophy.html"), /Life and dignity first/);
   assert.match(byName.get("philosophy.html"), /https:\/\/kempo\.thewizardnexus\.com\/philosophy\.html/);
-  assert.match(byName.get("philosophy.html"), /href="life-first-framework\.html"/);
+  assert.match(byName.get("philosophy.html"), /href="https:\/\/life-first\.thewizardnexus\.com\/"/);
   assert.match(byName.get("trust.html"), /Morals before/);
   assert.match(byName.get("trust.html"), /Accountability and repair/);
   assert.match(byName.get("trust.html"), /The directory states both dimensions/);
@@ -507,7 +507,7 @@ test("the public nexus uses focused pages while preserving the complete ecosyste
     assert.match(html, /class="footer-linkedin" href="https:\/\/www\.linkedin\.com\/company\/the-wizard-nexus\/" aria-label="TWiN on LinkedIn"/);
     const footerNav = html.match(/<nav aria-label="Footer navigation">([\s\S]*?)<\/nav>/)?.[1] || "";
     const footerHrefs = [...footerNav.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map((match) => match[1]);
-    assert.deepEqual(footerHrefs, ["index.html", "people.html", "contact.html", "practice.html", "philosophy.html", "trust.html", "technology.html", "ecosystem.html", "code.html", "signal.html", "linkedin-signal.html", "roshi-dashboards.html", "https://roshi.thewizardnexus.com/", "https://precrisis.ai/", "https://redress.thewizardnexus.com/", "https://sentinel.thewizardnexus.com/", "arcane-os.html", "arcane-os-sdk.html", "life-first-framework.html", "zen-sentry.html", "https://zsf.thewizardnexus.com/"]);
+    assert.deepEqual(footerHrefs, ["index.html", "people.html", "contact.html", "practice.html", "philosophy.html", "trust.html", "technology.html", "ecosystem.html", "code.html", "signal.html", "linkedin-signal.html", "roshi-dashboards.html", "https://roshi.thewizardnexus.com/", "https://precrisis.ai/", "https://redress.thewizardnexus.com/", "https://sentinel.thewizardnexus.com/", "https://arcane-os.thewizardnexus.com/", "https://arcane-os-sdk.thewizardnexus.com/", "https://life-first.thewizardnexus.com/", "zen-sentry.html", "https://zsf.thewizardnexus.com/"]);
     assert.doesNotMatch(html, /class="page-code"/);
     assert.match(html, /wizard-nexus-favicon-32\.png(?:\?v=\d{8}[a-z0-9-]*)?"/);
     assert.match(html, /wizard-nexus-favicon-16\.png(?:\?v=\d{8}[a-z0-9-]*)?"/);
@@ -661,8 +661,8 @@ test("the homepage leads software-first above the fold while keeping consulting 
   for (const url of [
     "https://precrisis.ai/",
     "https://warrior-spirit-companion.precrisis.ai/",
-    "arcane-os.html",
-    "arcane-os-sdk.html",
+    "https://arcane-os.thewizardnexus.com/",
+    "https://arcane-os-sdk.thewizardnexus.com/",
     "https://kempo.thewizardnexus.com/",
     "https://twin-compass.thewizardnexus.com/",
     "https://bosslibraries.com/",

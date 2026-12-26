@@ -107,7 +107,7 @@
       "description": "sdk for building apps for Acane OS",
       "explanation": "A standalone SDK and CLI for building, testing, packaging, and managing Arcane applications inside or outside ARCANE OS.",
       "url": "https://github.com/TheWizardNexus/arcane-os-sdk",
-      "homepage": null,
+      "homepage": "https://arcane-os-sdk.thewizardnexus.com/",
       "language": "JavaScript",
       "stars": 0,
       "forks": 0,

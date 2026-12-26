@@ -23,7 +23,7 @@ const PERIODS = [
 
 const curatedHomepages = new Map([
   ["Astrolabe", "https://astrolabe.thewizardnexus.com/"],
-  ["arcane-os-sdk", null],
+  ["arcane-os-sdk", "https://arcane-os-sdk.thewizardnexus.com/"],
   ["bridge", "https://bridge.thewizardnexus.com/"],
   ["DBOPFS", "https://dbopfs.thewizardnexus.com/"],
   ["DBOPFS-Studio", "https://dbopfs-studio.thewizardnexus.com/"],
