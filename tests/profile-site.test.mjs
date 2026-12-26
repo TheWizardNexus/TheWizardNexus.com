@@ -23,6 +23,7 @@ const SERVICE_PAGES = SERVICE_PRODUCTS.map((product) => product.page);
 const PAGE_NAMES = [
   "index.html",
   "technology.html",
+  "roshi-dashboards.html",
   "arcane-os.html",
   "arcane-os-sdk.html",
   "life-first-framework.html",
@@ -341,80 +342,34 @@ test("LinkedIn signal preserves dated per-profile boundaries without automated s
   assert.doesNotMatch(updater, /linkedin\.com|memberFollowersCount|organizationalEntityFollowerStatistics/i);
 });
 
-test("service-hour catalog is clear, one-time, quantity-adjustable, and consistent on every purchase surface", async () => {
-  const [catalog, work, servicePages] = await Promise.all([
-    json("data/service-products.json"),
+test("site leads with self-serve signed desktop dashboards and contains zero hourly consulting checkout funnels", async () => {
+  const [roshiDash, legacyPrivateAi, work, allPages] = await Promise.all([
+    read("roshi-dashboards.html"),
+    read("service-private-ai.html"),
     read("work.html"),
-    Promise.all(SERVICE_PAGES.map(read)),
+    Promise.all(PAGE_NAMES.map(read)),
   ]);
-  const serviceHtml = new Map(SERVICE_PAGES.map((page, index) => [page, servicePages[index]]));
-  const expectedBySlug = new Map(SERVICE_PRODUCTS.map((product) => [product.slug, product]));
 
-  assert.equal(catalog.schemaVersion, 1);
-  assert.equal(catalog.source.provider, "Polar");
-  assert.equal(catalog.source.account, "The Wizard Nexus");
-  assert.equal(catalog.source.organizationSlug, "thewizardnexus");
-  assert.equal(catalog.source.organizationId, "7be67440-a8a1-4220-9b90-3ab90b6b8946");
-  assert.equal(catalog.source.livemode, true);
-  assert.ok(Number.isFinite(Date.parse(catalog.generatedAt)));
-  assert.equal(catalog.purchasePolicy.currency, "usd");
-  assert.equal(catalog.purchasePolicy.paymentType, "one_time");
-  assert.equal(catalog.purchasePolicy.unit, "service_hour");
-  assert.deepEqual(catalog.purchasePolicy.quantity, { adjustable: true, minimum: 1, maximum: 20 });
-  assert.equal(catalog.products.length, SERVICE_PRODUCTS.length);
-  assert.equal(new Set(catalog.products.map((product) => product.slug)).size, SERVICE_PRODUCTS.length);
-  assert.equal(new Set(catalog.products.map((product) => product.purchaseUrl)).size, SERVICE_PRODUCTS.length);
-  assert.equal([...work.matchAll(/data-service-product="/g)].length, SERVICE_PRODUCTS.length);
-
-  for (const product of catalog.products) {
-    const expected = expectedBySlug.get(product.slug);
-    assert.ok(expected, `unexpected service product ${product.slug}`);
-    assert.equal(product.servicePage, expected.page);
-    assert.equal(product.unitPriceCents, expected.unitPriceCents);
-    assert.equal(product.paymentType, "one_time");
-    assert.equal(product.recurring, null);
-    const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-    assert.match(product.polarProductId, uuidPattern);
-    assert.match(product.polarPriceId, uuidPattern);
-    assert.match(product.polarCheckoutLinkId, uuidPattern);
-    assert.match(product.purchaseUrl, /^https:\/\/buy\.polar\.sh\/polar_cl_[A-Za-z0-9]+$/);
-    assert.equal(product.stripeProductId, undefined);
-    assert.equal(product.stripePriceId, undefined);
-    assert.equal(product.stripePaymentLinkId, undefined);
-
-    const displayPrice = `$${(product.unitPriceCents / 100).toLocaleString("en-US")}`;
-    const card = work.match(new RegExp(`<article data-service-product="${escapeRegex(product.slug)}">([\\s\\S]*?)<\\/article>`))?.[1] || "";
-    const detail = serviceHtml.get(product.servicePage);
-    assert.match(card, new RegExp(`${escapeRegex(displayPrice)}[\\s\\S]*per service hour`, "i"));
-    assert.match(card, /One-time purchase/i);
-    assert.match(card, /choose 1–20 hours/i);
-    assert.match(card, /no subscription/i);
-    assert.match(card, /Discuss pricing/i);
-    assert.match(card, new RegExp(`href="${escapeRegex(product.purchaseUrl)}"`));
-    assert.match(card, new RegExp(`data-unit-price-cents="${product.unitPriceCents}"`));
-    assert.match(card, /data-purchase-type="one_time"/);
-    assert.match(card, /aria-label="[^"]*Polar checkout \(opens in a new tab\)" target="_blank"/i);
-    assert.doesNotMatch(card, /buy\.stripe\.com|Stripe/i);
-    assert.match(detail, new RegExp(`data-service-product="${escapeRegex(product.slug)}"`));
-    assert.match(detail, new RegExp(`${escapeRegex(displayPrice)}[\\s\\S]*per service hour`, "i"));
-    assert.match(detail, /One-time purchase/i);
-    assert.match(detail, /choose 1–20 hours/i);
-    assert.match(detail, /no subscription/i);
-    assert.match(detail, /Get time: choose hours/i);
-    assert.match(detail, /Discuss pricing/i);
-    assert.match(detail, new RegExp(`href="${escapeRegex(product.purchaseUrl)}"`));
-    assert.match(detail, new RegExp(`data-unit-price-cents="${product.unitPriceCents}"`));
-    assert.match(detail, /data-purchase-type="one_time"/);
-    assert.match(detail, /aria-label="[^"]*Polar checkout \(opens in a new tab\)" target="_blank"/i);
-    assert.doesNotMatch(detail, /buy\.stripe\.com|Stripe/i);
-    assert.match(detail, /cancellation, rescheduling, or refund requirement/i);
+  for (const [index, html] of allPages.entries()) {
+    const pageName = PAGE_NAMES[index];
+    assert.doesNotMatch(html, /per service hour/i, `${pageName} must not advertise hourly consulting services`);
+    assert.doesNotMatch(html, /polar_cl_KWxEVLthTqQvm1uaBjYywYxj9wMz8pS9tUyK63Ho85R/, `${pageName} must not link to the $350/hr consulting checkout`);
+    assert.doesNotMatch(html, /<h2>Services<\/h2>/i, `${pageName} footer must lead with signed products/dashboards rather than Services`);
+    assert.doesNotMatch(html, /buy\.stripe\.com/i, `${pageName} must not link to legacy Stripe checkout`);
   }
 
-  assert.doesNotMatch(JSON.stringify(catalog), /(?:sk|rk)_(?:live|test)_|whsec_|polar_(?:oat|at|pat)_|buy\.stripe\.com/i);
-  assert.doesNotMatch(work, /data-purchase-type="(?:subscription|recurring)"/i);
-  assert.doesNotMatch(work, /buy\.stripe\.com|Stripe/i);
-  assert.match(work, /Polar checkout/i);
-  assert.match(work, /cancellation, rescheduling, or refund requirement/i);
+  for (const [label, html] of [["roshi-dashboards.html", roshiDash], ["service-private-ai.html", legacyPrivateAi]]) {
+    assert.match(html, /assets\/roshi-environment-live-capture\.webp/, `${label} must use a real live app capture rather than a synthetic mockup`);
+    assert.match(html, /À La Carte Signed Dashboard/i, `${label} must present the a la carte signed dashboard tier`);
+    assert.match(html, /Integrated Industry Bundle Dashboard/i, `${label} must present the integrated bundle tier`);
+    assert.match(html, /Full Roshi Environment Dashboard/i, `${label} must present the full Roshi dashboard tier`);
+    assert.match(html, /Antigravity, Claude, Codex, Hermes/i, `${label} must explain auto-announcing to AI harnesses`);
+    assert.match(html, /Peek Under the Hood/i, `${label} must provide a collapsible Peek Under the Hood technical section`);
+    assert.doesNotMatch(html, /community edition/i, `${label} must not push free community editions`);
+  }
+
+  assert.match(work, /Signed desktop software you install and own/i);
+  assert.match(work, /href="roshi-dashboards\.html"/);
 });
 
 test("the public nexus uses focused pages while preserving the complete ecosystem record", async () => {
@@ -434,7 +389,7 @@ test("the public nexus uses focused pages while preserving the complete ecosyste
 
   assert.match(readme, /assets\/twin-signal\.svg/);
   assert.match(readme, /https:\/\/thewizardnexus\.com\/technology\.html/);
-  for (const pageName of ["technology.html", "practice.html", "trust.html", "people.html", "work.html", "contact.html"]) {
+  for (const pageName of ["technology.html", "roshi-dashboards.html", "practice.html", "trust.html", "people.html", "contact.html"]) {
     assert.match(byName.get("index.html"), new RegExp(`href="${pageName}"`));
   }
   assert.doesNotMatch(byName.get("index.html"), /id="project-grid"|id="repo-grid"|id="npm-chart"/);
@@ -466,7 +421,8 @@ test("the public nexus uses focused pages while preserving the complete ecosyste
   assert.match(byName.get("practice.html"), /PreCrisis helps people notice meaningful change\. KEMPO trains and tests/);
   assert.match(byName.get("practice.html"), /Where the practice is applied[\s\S]*Six application areas\./);
   const practiceApplications = byName.get("practice.html").match(/<section class="practice-section"[\s\S]*?<\/section>/)?.[0] || "";
-  for (const servicePage of SERVICE_PAGES) assert.match(practiceApplications, new RegExp(`href="${servicePage}"`));
+  for (const servicePage of SERVICE_PAGES.filter((p) => p !== "service-private-ai.html")) assert.match(practiceApplications, new RegExp(`href="${servicePage}"`));
+  assert.match(practiceApplications, /href="roshi-dashboards\.html"/);
   assert.match(byName.get("practice.html"), /One ethical operating system[\s\S]*An AI martial art[\s\S]*KEMPO practice sequence/);
   assert.match(byName.get("practice.html"), /href="https:\/\/kempo\.thewizardnexus\.com\/">Open KEMPO/);
   assert.doesNotMatch(byName.get("practice.html"), /<span>KEMPO<\/span>/);
@@ -511,7 +467,7 @@ test("the public nexus uses focused pages while preserving the complete ecosyste
   assert.match(byName.get("linkedin-signal.html"), /https:\/\/www\.linkedin\.com\/company\/the-wizard-nexus\//);
   assert.doesNotMatch(byName.get("signal.html"), /Loading (?:the TWiN NPM|daily values|the latest public snapshot)/);
   assert.match(byName.get("work.html"), /The dojo is open/);
-  assert.match(byName.get("practice.html"), /The dojo is open[\s\S]*href="work\.html">Explore services/);
+  assert.match(byName.get("practice.html"), /The dojo is open[\s\S]*href="roshi-dashboards\.html">Explore signed dashboards/);
   assert.match(byName.get("contact.html"), /Step into[\s\S]*the dojo\./);
   const contact = byName.get("contact.html");
   assert.match(contact, /<form\b[^>]*id="contact-form"/);
@@ -534,13 +490,11 @@ test("the public nexus uses focused pages while preserving the complete ecosyste
   assert.ok(byName.get("contact.html").indexOf("https://www.linkedin.com/company/the-wizard-nexus/") < byName.get("contact.html").indexOf("https://www.linkedin.com/in/johannazollmann/"));
   assert.ok(byName.get("contact.html").indexOf("https://github.com/TheWizardNexus") < byName.get("contact.html").indexOf("https://www.linkedin.com/in/johannazollmann/"));
   assert.doesNotMatch(contact, /flashevangelist@gmail\.com/);
-  for (const inquiryPage of ["work.html", ...SERVICE_PAGES]) {
-    assert.match(byName.get(inquiryPage), /mailto:connect@thewizardnexus\.com/);
+  for (const inquiryPage of ["work.html", "roshi-dashboards.html", ...SERVICE_PAGES]) {
     assert.doesNotMatch(byName.get(inquiryPage), /flashevangelist@gmail\.com/);
   }
   assert.ok(byName.get("contact.html").indexOf('class="contact-preflight"') < byName.get("contact.html").indexOf('class="contact-grid"'));
-  assert.ok(byName.get("work.html").indexOf('class="engagement-section"') < byName.get("work.html").indexOf('class="work-paths"'));
-  for (const servicePage of SERVICE_PAGES) assert.match(byName.get("work.html"), new RegExp(`href="${servicePage}"`));
+  assert.match(byName.get("work.html"), /href="roshi-dashboards\.html"/);
   assert.match(errorPage, /href="\.\/styles\.css(?:\?v=\d{8}[a-z0-9-]*)?"/);
   assert.match(errorPage, /href="\.\/ecosystem\.html"/);
   assert.match(errorPage, /wizard-nexus-logo-96\.png/);
@@ -553,7 +507,7 @@ test("the public nexus uses focused pages while preserving the complete ecosyste
     assert.match(html, /class="footer-linkedin" href="https:\/\/www\.linkedin\.com\/company\/the-wizard-nexus\/" aria-label="TWiN on LinkedIn"/);
     const footerNav = html.match(/<nav aria-label="Footer navigation">([\s\S]*?)<\/nav>/)?.[1] || "";
     const footerHrefs = [...footerNav.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map((match) => match[1]);
-    assert.deepEqual(footerHrefs, ["index.html", "people.html", "contact.html", "practice.html", "philosophy.html", "trust.html", "technology.html", "ecosystem.html", "code.html", "signal.html", "linkedin-signal.html", "work.html", "service-strategy.html", "service-programs.html", "service-policy.html", "service-precrisis.html", "service-private-ai.html", "service-military-ai.html", "service-cyber.html", "zen-sentry.html", "https://zsf.thewizardnexus.com/"]);
+    assert.deepEqual(footerHrefs, ["index.html", "people.html", "contact.html", "practice.html", "philosophy.html", "trust.html", "technology.html", "ecosystem.html", "code.html", "signal.html", "linkedin-signal.html", "roshi-dashboards.html", "https://roshi.thewizardnexus.com/", "https://precrisis.ai/", "https://redress.thewizardnexus.com/", "https://sentinel.thewizardnexus.com/", "arcane-os.html", "arcane-os-sdk.html", "life-first-framework.html", "zen-sentry.html", "https://zsf.thewizardnexus.com/"]);
     assert.doesNotMatch(html, /class="page-code"/);
     assert.match(html, /wizard-nexus-favicon-32\.png(?:\?v=\d{8}[a-z0-9-]*)?"/);
     assert.match(html, /wizard-nexus-favicon-16\.png(?:\?v=\d{8}[a-z0-9-]*)?"/);
@@ -567,13 +521,13 @@ test("the public nexus uses focused pages while preserving the complete ecosyste
       "trust.html",
       "ecosystem.html",
       "technology.html",
-      "work.html",
+      "roshi-dashboards.html",
       "people.html",
       "https://zsf.thewizardnexus.com/",
-      "contact.html",
+      "https://roshi.thewizardnexus.com/",
     ]);
     assert.match(primaryNav, /class="nav-external" href="https:\/\/zsf\.thewizardnexus\.com\/">Zen Sentry ↗<\/a>/);
-    assert.match(primaryNav, /class="nav-cta nav-contact" href="contact\.html">Contact/);
+    assert.match(primaryNav, /class="nav-cta" href="https:\/\/roshi\.thewizardnexus\.com\/"[^>]*>Get Roshi Suite/);
     assert.doesNotMatch(primaryNav, /nav-philosophy|>Philosophy\b/);
   }
   assert.match(script, /data\/projects\.json/);
@@ -618,10 +572,12 @@ test("every focused page has canonical metadata and every internal HTML route re
     read(".github/workflows/profile-site.yml"),
   ]);
   const canonicalRoot = "https://thewizardnexus.com/";
+  const canonicalAliases = new Map([["service-private-ai.html", "roshi-dashboards.html"]]);
 
   for (const [index, html] of pages.entries()) {
     const pageName = pageNames[index];
-    const canonical = pageName === "index.html" ? canonicalRoot : `${canonicalRoot}${pageName}`;
+    const canonicalPage = canonicalAliases.get(pageName) || pageName;
+    const canonical = canonicalPage === "index.html" ? canonicalRoot : `${canonicalRoot}${canonicalPage}`;
     const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
     assert.equal(new Set(ids).size, ids.length, `${pageName} should not contain duplicate IDs`);
     assert.equal([...html.matchAll(/<h1\b/g)].length, 1, `${pageName} should contain one primary heading`);
@@ -636,13 +592,17 @@ test("every focused page has canonical metadata and every internal HTML route re
     assert.match(html, /<meta name="twitter:title" content="[^"]+">/);
     assert.match(html, /<meta name="twitter:description" content="[^"]+">/);
     assert.match(html, /<meta name="twitter:image:alt" content="[^"]+">/);
-    assert.match(sitemap, new RegExp(`<loc>${canonical.replace(canonicalRoot, "https://thewizardnexus.com/")}</loc>`));
+    if (canonicalAliases.has(pageName)) {
+      assert.doesNotMatch(sitemap, new RegExp(`<loc>${canonicalRoot}${pageName}</loc>`));
+    } else {
+      assert.match(sitemap, new RegExp(`<loc>${canonical.replace(canonicalRoot, "https://thewizardnexus.com/")}</loc>`));
+    }
     const localLinks = [...html.matchAll(/<a\b[^>]*\bhref="([^"#]+\.html)"/g)]
       .map((match) => match[1])
       .filter((href) => !/^https?:\/\//.test(href));
     for (const link of localLinks) assert.ok(rootEntries.includes(link), `${pageName} links to missing ${link}`);
   }
-  assert.equal([...sitemap.matchAll(/<loc>/g)].length, pageNames.length);
+  assert.equal([...sitemap.matchAll(/<loc>/g)].length, pageNames.length - canonicalAliases.size);
   const rootHtmlPages = rootEntries.filter((name) => name.endsWith(".html") && name !== "404.html");
   assert.deepEqual(rootHtmlPages.sort(), [...pageNames].sort(), "every indexable root HTML page must be in PAGE_NAMES and sitemap.xml");
   assert.doesNotMatch(sitemap, /404\.html|zen-sentry-foundation/);
@@ -852,4 +812,12 @@ test("telemetry refresh targets exist in the current page layouts", async () => 
       assert.notEqual(textById(html, id), undefined, `${page} lacks refresh target #${id}`);
     }
   }
+});
+
+test("app.js progressively wires the TWiN-Server Catalog-Finder widget without breaking offline mode", async () => {
+  const appJs = await read("app.js");
+  assert.match(appJs, /function initializeCatalogFinderWidget\(\)/);
+  assert.match(appJs, /\/__twin\/catalog-finder\/widget\.js/);
+  assert.match(appJs, /\/__twin\/catalog-finder\/widget\.css/);
+  assert.match(appJs, /data-catalog-finder-api/);
 });

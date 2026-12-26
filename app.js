@@ -733,8 +733,51 @@ function initializeBackToTop() {
   updateBackToTop();
 }
 
+function initializeCatalogFinderWidget() {
+  if (typeof document === "undefined" || window.__TWIN_CATALOG_FINDER_LOADED__) return;
+  const host = window.location.hostname;
+  const isLocal = host === "127.0.0.1" || host === "localhost";
+  const sameOriginCandidate = host === "thewizardnexus.com" || host === "www.thewizardnexus.com" || isLocal;
+  const bases = sameOriginCandidate
+    ? [window.location.origin, "https://api.thewizardnexus.com"]
+    : ["https://api.thewizardnexus.com"];
+
+  const probe = async () => {
+    for (const base of bases) {
+      if (isLocal && base !== window.location.origin) continue;
+      try {
+        const res = await fetch(`${base}/__twin/catalog-finder/widget.js`, {
+          method: "HEAD",
+          mode: base === window.location.origin ? "same-origin" : "cors"
+        });
+        if (!res.ok) continue;
+        if (!document.querySelector('link[data-twin-catalog-finder-css]')) {
+          const link = document.createElement("link");
+          link.rel = "stylesheet";
+          link.href = `${base}/__twin/catalog-finder/widget.css`;
+          link.setAttribute("data-twin-catalog-finder-css", "true");
+          document.head.appendChild(link);
+        }
+        if (!document.querySelector('script[data-twin-catalog-finder-js]')) {
+          const script = document.createElement("script");
+          script.defer = true;
+          script.src = `${base}/__twin/catalog-finder/widget.js`;
+          script.setAttribute("data-catalog-finder-api", base);
+          script.setAttribute("data-twin-catalog-finder-js", "true");
+          document.body.appendChild(script);
+        }
+        return;
+      } catch {
+        // Offline or server not yet updated — stay silent with zero console errors
+      }
+    }
+  };
+  void probe();
+}
+
 function initialize() {
   initializeBackToTop();
+  initializeCatalogFinderWidget();
   initializeConstellationSky();
   for (const year of document.querySelectorAll("[data-current-year]")) year.textContent = String(new Date().getFullYear());
   markCurrentPage();
