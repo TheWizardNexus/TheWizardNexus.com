@@ -576,7 +576,7 @@ test("the public nexus uses focused pages while preserving the complete ecosyste
     assert.match(html, /class="brand-mark"/);
     assert.equal([...html.matchAll(/class="footer-linkedin"/g)].length, 1);
     assert.match(html, /class="footer-linkedin" href="https:\/\/www\.linkedin\.com\/company\/the-wizard-nexus\/" aria-label="TWiN on LinkedIn"/);
-    const footerNav = html.match(/<nav aria-label="Footer navigation">([\s\S]*?)<\/nav>/)?.[1] || "";
+    const footerNav = html.match(/<nav aria-label="Footer">([\s\S]*?)<\/nav>/)?.[1] || "";
     const footerHrefs = [...footerNav.matchAll(/<a\b[^>]*href="([^"]+)"/g)].map((match) => match[1]);
     assert.deepEqual(footerHrefs, ["index.html", "people.html", "contact.html", "practice.html", "philosophy.html", "trust.html", "technology.html", "ecosystem.html", "code.html", "signal.html", "linkedin-signal.html", "work.html", "service-strategy.html", "service-programs.html", "service-policy.html", "service-precrisis.html", "service-private-ai.html", "service-military-ai.html", "service-cyber.html", "zen-sentry.html", "https://zsf.thewizardnexus.com/"]);
     assert.doesNotMatch(html, /class="page-code"/);
