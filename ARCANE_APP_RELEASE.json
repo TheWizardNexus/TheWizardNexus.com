@@ -18,7 +18,7 @@
       "offlineManifest": "arcane-offline.json",
       "worker": "arcane-sw.js",
       "sdkVersion": "1.0.3",
-      "revision": "3a7def7f-7ae7-4171-94a0-c19f9a1a2555"
+      "revision": "e059cdb9-467d-4e91-95ce-d57041f609cc"
     }
   },
   "files": [
@@ -77,6 +77,7 @@
     "assets/redress-og.webp",
     "assets/roshi-ecosystem-marketplace.png",
     "assets/roshi-ecosystem-marketplace.webp",
+    "assets/roshi-environment-live-capture.webp",
     "assets/roshi-portrait.png",
     "assets/roshi-portrait.webp",
     "assets/scamurai-showcase-banner.png",
@@ -368,6 +369,7 @@
     "philosophy.html",
     "practice.html",
     "robots.txt",
+    "roshi-dashboards.html",
     "service-cyber.html",
     "service-military-ai.html",
     "service-policy.html",

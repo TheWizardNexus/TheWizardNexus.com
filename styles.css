@@ -2562,3 +2562,56 @@ html-import[data-arcane-pwa-install] {
 
 /* Preserve the full approved publication banner inside the shared frame. */
 .project-card[data-project-slug="mystics-and-minds"] .banner-art { object-fit: contain; background: #0d0e1b; }
+
+/* Product-Only "Peek Under the Hood" collapsible technical panel */
+.under-the-hood-section {
+  width: min(var(--measure, 1200px), calc(100% - 2rem));
+  margin: 3rem auto;
+}
+.under-the-hood {
+  border: 1px solid rgba(110, 231, 183, 0.28);
+  border-radius: 1rem;
+  background: rgba(7, 17, 31, 0.85);
+  padding: 1.25rem 1.5rem;
+}
+.under-the-hood summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.under-the-hood summary::-webkit-details-marker { display: none; }
+.under-the-hood summary span {
+  font-size: 0.9rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #6ee7b7;
+}
+.under-the-hood summary strong {
+  font-size: 1.25rem;
+  color: #f4f8fb;
+}
+.under-the-hood summary small {
+  color: #a6bfcb;
+  font-size: 0.92rem;
+}
+.under-the-hood-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.35rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(145, 206, 232, 0.18);
+}
+.under-the-hood-grid article h3 {
+  margin: 0 0 0.45rem;
+  font-size: 1.02rem;
+  color: #e5f9ff;
+}
+.under-the-hood-grid article p {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.55;
+  color: #bed2dd;
+}

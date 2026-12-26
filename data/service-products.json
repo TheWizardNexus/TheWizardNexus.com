@@ -1,117 +1,42 @@
 {
-  "schemaVersion": 1,
-  "generatedAt": "2026-12-24T09:00:00.000Z",
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-26T17:52:00.000Z",
   "source": {
-    "provider": "Polar",
+    "provider": "The Wizard Nexus",
     "account": "The Wizard Nexus",
     "organizationSlug": "thewizardnexus",
-    "organizationId": "7be67440-a8a1-4220-9b90-3ab90b6b8946",
-    "livemode": true,
-    "note": "Verified live one-time service-hour catalog on Polar. Public IDs and hosted checkout URLs are not secrets; no API credential is stored in this repository."
+    "note": "Product-only self-serve signed desktop dashboard catalog. Hourly consulting service-hour checkout links have been retired in favor of self-serve software products and bundles."
   },
   "purchasePolicy": {
     "currency": "usd",
-    "paymentType": "one_time",
-    "unit": "service_hour",
-    "quantity": {
-      "adjustable": true,
-      "minimum": 1,
-      "maximum": 20
-    },
-    "automaticTax": false,
-    "statement": "A purchase reserves professional time, not a guaranteed deliverable or immediate start. Fit, scope, and scheduling are confirmed before work begins. Seats, licenses, usage, infrastructure, travel, compliance work, and third-party costs are separate wherever noted."
+    "model": "self_serve_signed_desktop_dashboards",
+    "unit": "signed_desktop_dashboard",
+    "statement": "Every Roshi offering ships as a self-serve signed desktop dashboard installer (Windows, macOS, and Linux) that automatically sets up the Roshi Environment and connects to Antigravity, Claude, Codex, Hermes, ChatGPT, and Cursor without requiring coding, CLI steps, or hourly consulting."
   },
   "products": [
     {
-      "slug": "behavioral-health-strategy",
-      "name": "Behavioral-Health Strategy: Service Hour",
-      "servicePage": "service-strategy.html",
-      "unitPriceCents": 25000,
-      "paymentType": "one_time",
-      "recurring": null,
-      "extras": "No separate seat or usage charge.",
-      "polarProductId": "3fb6c9c7-aa41-49ae-817f-5a1d852e7550",
-      "polarPriceId": "ccec7d91-d411-48b3-8fcd-099a349a0d1e",
-      "polarCheckoutLinkId": "c46601c9-84e4-44b2-ac61-3d72e1f9d840",
-      "purchaseUrl": "https://buy.polar.sh/polar_cl_14u1zNzebFNrrTgQJWf9VXIIn1JcLHUTFQmVO4JEqVk"
+      "slug": "roshi-alacarte-dashboard",
+      "name": "À La Carte Signed Dashboard",
+      "tier": "individual",
+      "landingPage": "roshi-dashboards.html#tier-alacarte",
+      "catalogUrl": "https://roshi.thewizardnexus.com/#catalog",
+      "summary": "Pick the exact single local dashboard for your daily workflow — email, meetings, VA benefits, security, voice, or chat — with one-click install and automatic AI auto-announcement."
     },
     {
-      "slug": "program-development-evaluation",
-      "name": "Program Development & Evaluation: Service Hour",
-      "servicePage": "service-programs.html",
-      "unitPriceCents": 35000,
-      "paymentType": "one_time",
-      "recurring": null,
-      "extras": "No separate seat or usage charge.",
-      "polarProductId": "e32d3441-d579-463c-b520-c9faba42a4e4",
-      "polarPriceId": "84aeb1fb-83d1-4ed1-9b87-1dc8b416340f",
-      "polarCheckoutLinkId": "84326731-5332-469d-899b-59bb9e501dad",
-      "purchaseUrl": "https://buy.polar.sh/polar_cl_X83SXoYCqbygXoW4IOyBHwdvpiR7B1K6f0NLR2EMnt6"
+      "slug": "roshi-industry-bundle-dashboard",
+      "name": "Integrated Industry Bundle Dashboard",
+      "tier": "bundle",
+      "landingPage": "roshi-dashboards.html#tier-bundles",
+      "catalogUrl": "https://roshi.thewizardnexus.com/#bundles",
+      "summary": "Curated multi-tool signed desktop dashboards tailored to Healthcare & VA, Legal & Court, Security, Creator, Engineering, and Executive workflows."
     },
     {
-      "slug": "policy-procedure-engineering",
-      "name": "Policy & Procedure Engineering: Service Hour",
-      "servicePage": "service-policy.html",
-      "unitPriceCents": 55000,
-      "paymentType": "one_time",
-      "recurring": null,
-      "extras": "No separate seat or usage charge.",
-      "polarProductId": "45091dcb-7bca-4122-8fef-9e0f4b9f2794",
-      "polarPriceId": "5a4771dd-8dfb-4730-aa73-35b20852387c",
-      "polarCheckoutLinkId": "9e60c4a7-f6d0-4bb0-a076-f9da987aa6a5",
-      "purchaseUrl": "https://buy.polar.sh/polar_cl_Xbf1UiPiPVLhkD5pPcIOtSv6rigiqfFs3bEld2F3qw6"
-    },
-    {
-      "slug": "white-label-precrisis",
-      "name": "White-Label PreCrisis: Service Hour",
-      "servicePage": "service-precrisis.html",
-      "unitPriceCents": 25000,
-      "paymentType": "one_time",
-      "recurring": null,
-      "extras": "Seats and licenses are priced separately.",
-      "polarProductId": "1da66a43-f787-434c-b5fb-405d5a99c5da",
-      "polarPriceId": "71c2540d-757c-4214-b741-ce5fa5ab87ab",
-      "polarCheckoutLinkId": "d05619ee-5bc8-4adf-9226-d402b5b03e23",
-      "purchaseUrl": "https://buy.polar.sh/polar_cl_j4HOBN34Oew2rgZWvURZk3UgZOX259uky8W3D0wkwgI"
-    },
-    {
-      "slug": "private-ai-cloud-local",
-      "name": "Private AI: Cloud or Local: Service Hour",
-      "servicePage": "service-private-ai.html",
-      "unitPriceCents": 35000,
-      "paymentType": "one_time",
-      "recurring": null,
-      "extras": "Seats, usage, infrastructure, and third-party costs are separate.",
-      "polarProductId": "84511100-31c7-40bc-a273-19f9b4428a47",
-      "polarPriceId": "63814601-9731-42aa-aa47-7932828ffbe5",
-      "polarCheckoutLinkId": "7a28ac9d-e8b0-4a64-86ea-06f49326b5ca",
-      "purchaseUrl": "https://buy.polar.sh/polar_cl_KWxEVLthTqQvm1uaBjYywYxj9wMz8pS9tUyK63Ho85R"
-    },
-    {
-      "slug": "private-il2-il6-ai",
-      "name": "Private IL-2 through IL-6 AI: Service Hour",
-      "servicePage": "service-military-ai.html",
-      "unitPriceCents": 55000,
-      "paymentType": "one_time",
-      "recurring": null,
-      "extras": "Seats, usage, infrastructure, compliance support, and third-party costs are separate.",
-      "polarProductId": "19c628b9-764c-400d-ae6b-95711ab7b4c0",
-      "polarPriceId": "5a67a8d1-c3b9-4ad8-b795-b39485f19b8b",
-      "polarCheckoutLinkId": "26d24fa5-2c8f-42cf-b3fc-702c5fcbe999",
-      "purchaseUrl": "https://buy.polar.sh/polar_cl_DAJk3F9Wg2LgKuLJYpD79Ice7ASXnm07n9vus3Z1eLK"
-    },
-    {
-      "slug": "cyber-rainbow-6",
-      "name": "Cyber Rainbow 6: Service Hour",
-      "servicePage": "service-cyber.html",
-      "unitPriceCents": 110000,
-      "paymentType": "one_time",
-      "recurring": null,
-      "extras": "Seats, usage, infrastructure, and third-party costs are separate.",
-      "polarProductId": "47b0dd14-161b-43ec-90e3-b2978036baaa",
-      "polarPriceId": "d563add4-0a44-4c65-a125-d4dc204b9d7c",
-      "polarCheckoutLinkId": "3615777a-0d17-4be8-ba15-b4c9c614951b",
-      "purchaseUrl": "https://buy.polar.sh/polar_cl_oVqucPvuPi3LNfgyQc2N0gZyHap9AgN4OuxjZ1xDvfm"
+      "slug": "roshi-full-environment-dashboard",
+      "name": "Full Roshi Environment Dashboard",
+      "tier": "full_suite",
+      "landingPage": "roshi-dashboards.html#tier-environment",
+      "catalogUrl": "https://roshi.thewizardnexus.com/",
+      "summary": "The complete private AI workspace — all 31 local dashboards, model management, local server guard, speech, and cross-AI collaboration in one signed desktop installer."
     }
   ]
 }

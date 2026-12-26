@@ -89,7 +89,7 @@ A public interface does not automatically mean public source, production readine
 
 ## This repository
 
-This repository is the plain HTML, CSS, and JavaScript source for **TheWizardNexus.com**, using **Arcane SDK** (currently locked at `arcane-os@1.0.3` in `package-lock.json`, providing page-local PWA install auto-fade) for its shared runtime, theme, installation, offline pages, DBOPFS storage, and mail integration. It publishes the selected browser package to GitHub Pages from `main` through [the Pages workflow](.github/workflows/profile-site.yml). The public, one-time Polar service-hour catalog is recorded in [`data/service-products.json`](data/service-products.json); it contains public product, price, and checkout link identifiers only—never secret keys.
+This repository is the plain HTML, CSS, and JavaScript source for **TheWizardNexus.com**, using **Arcane SDK** (currently locked at `arcane-os@1.0.3` in `package-lock.json`, providing page-local PWA install auto-fade) for its shared runtime, theme, installation, offline pages, DBOPFS storage, and mail integration. It publishes the selected browser package to GitHub Pages from `main` through [the Pages workflow](.github/workflows/profile-site.yml). The public self-serve signed desktop dashboard catalog metadata is recorded in [`data/service-products.json`](data/service-products.json); it contains public product routing metadata only—never secret keys or hourly service-hour links.
 
 During development, `package.json` declares `"arcane-os": "latest"`. Retain `package-lock.json` as the record of the resolved SDK and dependency tree. An exact SDK declaration begins only when Roshi explicitly designates this application as a production build.
 
