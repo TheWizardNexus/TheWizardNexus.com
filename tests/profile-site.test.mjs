@@ -71,7 +71,7 @@ test("curated ecosystem accounts for every published interface without confusing
   assert.equal(stages.get("redress"), "Inside ARCANE");
   assert.deepEqual(
     projects.published.filter((project) => project.pathway === "apply").map((project) => project.slug),
-    ["precrisis", "scamurai", "redress", "sentinel", "boss-libraries", "warrior-spirit-companion", "starbeards-library", "juju-visits"],
+    ["precrisis", "scamurai", "redress", "sentinel", "boss-libraries", "warrior-spirit-companion", "starbeards-library", "starbeards-coloring"],
   );
   assert.ok(projects.mapSnapshot.points >= 78);
   assert.ok(projects.mapSnapshot.relationships >= 171);
@@ -111,7 +111,7 @@ test("technology manifest preserves all canonical live sites, headers, and zero 
     sde: "https://sde.thewizardnexus.com/",
     "the-rabbit-war": "https://the-rabbit-war.thewizardnexus.com/",
     "starbeards-library": "https://starbeards-library.thewizardnexus.com/",
-    "juju-visits": "https://visits.thewizardnexus.com/",
+    "starbeards-coloring": "https://starbeards-coloring.thewizardnexus.com/",
     "zen-sentry-foundation": "https://zsf.thewizardnexus.com/",
   };
   for (const [slug, url] of Object.entries(expectedLiveSites)) {
@@ -130,6 +130,8 @@ test("technology manifest preserves all canonical live sites, headers, and zero 
   assert.ok(techLd.mainEntity.itemListElement.length >= 24, "technology.html ItemList must cover all TWiN technology products");
   assert.doesNotMatch(JSON.stringify(npmStats), /github\.io/i, "data/npm-stats.json must not reference github.io");
   assert.doesNotMatch(JSON.stringify(projects), /github\.io/i, "data/projects.json must not reference github.io");
+  assert.doesNotMatch(JSON.stringify(projects), /juju-visits|visits\.thewizardnexus\.com/i, "Private family visits site must never appear in data/projects.json");
+  assert.doesNotMatch(technologyHtml, /juju-visits|visits\.thewizardnexus\.com|JuJu['’]s Visits/i, "Private family visits site must never appear in technology.html");
   assert.doesNotMatch(technologyHtml, /technology\.html#project-/i, "technology.html must not contain self-referencing #project-* links");
   for (const repo of reposSnapshot.repositories) {
     if (repo.homepage) {

@@ -197,7 +197,7 @@ function renderProjectCard(project) {
     </article>`;
 }
 
-const projectDisplayOrder = ["ax","astrolabe","arcane-os","arcane-os-sdk","twin-bridge","roshi-mcp-suite","precrisis","boss-libraries","warrior-spirit-companion","twin-compass","kempo","life-first-framework","toshokann","sde","spellwire","scamurai","dbopfs","dbopfs-studio","redress","sentinel","zen-sentry-foundation","starbeards-library","the-rabbit-war","juju-visits","mystics-and-minds"];
+const projectDisplayOrder = ["ax","astrolabe","arcane-os","arcane-os-sdk","twin-bridge","roshi-mcp-suite","precrisis","boss-libraries","warrior-spirit-companion","twin-compass","kempo","life-first-framework","toshokann","sde","spellwire","scamurai","dbopfs","dbopfs-studio","redress","sentinel","zen-sentry-foundation","starbeards-library","starbeards-coloring","the-rabbit-war","mystics-and-minds"];
 
 function renderProjects() {
   const grid = document.querySelector("#project-grid");

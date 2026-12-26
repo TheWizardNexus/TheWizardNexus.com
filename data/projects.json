@@ -422,22 +422,22 @@
       "accent": "violet"
     },
     {
-      "slug": "juju-visits",
-      "name": "JuJu's Visits",
-      "category": "Family care scheduling",
+      "slug": "starbeards-coloring",
+      "name": "Starbeard's Coloring",
+      "category": "Kids coloring studio",
       "pathway": "apply",
-      "relationship": "Coordinates transparent family visitation milestones",
+      "relationship": "Brings Starbeard's Library stories to life with 80 offline coloring pages",
       "stage": "Live",
       "maturity": "Live",
-      "deployment": "visits.thewizardnexus.com",
-      "description": "Interactive Augmented Intelligence star-chart visitation scheduler built for reliable family coordination and clear milestones.",
-      "url": "https://visits.thewizardnexus.com/",
+      "deployment": "starbeards-coloring.thewizardnexus.com",
+      "description": "100% private, offline-first mobile coloring PWA and Android TWA for kids ages 7–11 with 80 canon Starbeard pages, Starwater Glitter Jars, 32 Explorer Badges, and on-device DBOPFS saving.",
+      "url": "https://starbeards-coloring.thewizardnexus.com/",
       "repositoryUrl": null,
-      "image": "assets/juju-visits-banner.webp",
+      "image": "assets/starbeards-coloring-banner.webp",
       "sourceStatus": "Public site",
       "sourceBoundary": "Public collection",
       "featured": false,
-      "accent": "cyan"
+      "accent": "violet"
     },
     {
       "slug": "zen-sentry-foundation",
