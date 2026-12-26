@@ -23,6 +23,9 @@ const SERVICE_PAGES = SERVICE_PRODUCTS.map((product) => product.page);
 const PAGE_NAMES = [
   "index.html",
   "technology.html",
+  "arcane-os.html",
+  "arcane-os-sdk.html",
+  "life-first-framework.html",
   "ecosystem.html",
   "practice.html",
   "philosophy.html",
@@ -46,6 +49,8 @@ test("curated ecosystem accounts for every published interface without confusing
   assert.equal(projects.published.length, 25);
   assert.equal(projects.publishingNext.length, 0);
   assert.equal(new Set(slugs).size, slugs.length);
+  assert.equal(new Set(urls).size, urls.length, "every published system must have its own unique live URL");
+  assert.equal(new Set(urls).size, urls.length, "every published system must have its own unique live URL");
   assert.ok(projects.published.every((project) => project.url.startsWith("https://")));
   assert.ok(projects.published.every((project) => !/github\.io/i.test(project.url)), "projects.json must never use github.io");
   assert.ok(projects.published.every((project) => !/^https:\/\/thewizardnexus\.com\/technology\.html#project-/i.test(project.url)), "technology cards must never self-loop back to technology.html#project-*");
@@ -83,6 +88,9 @@ test("technology manifest preserves all canonical live sites, headers, and zero 
   ]);
   const bySlug = Object.fromEntries(projects.published.map((project) => [project.slug, project]));
   const expectedLiveSites = {
+    "arcane-os": "https://thewizardnexus.com/arcane-os.html",
+    "arcane-os-sdk": "https://thewizardnexus.com/arcane-os-sdk.html",
+    "life-first-framework": "https://thewizardnexus.com/life-first-framework.html",
     ax: "https://ax.thewizardnexus.com/",
     astrolabe: "https://astrolabe.thewizardnexus.com/",
     dbopfs: "https://dbopfs.thewizardnexus.com/",
@@ -107,9 +115,19 @@ test("technology manifest preserves all canonical live sites, headers, and zero 
     "zen-sentry-foundation": "https://zsf.thewizardnexus.com/",
   };
   for (const [slug, url] of Object.entries(expectedLiveSites)) {
-    assert.equal(bySlug[slug]?.url, url, `${slug} must point to canonical live custom domain ${url}`);
-    assert.ok(technologyHtml.includes(`href="${url}"`), `technology.html fallback must expose ${url}`);
+    assert.equal(bySlug[slug]?.url, url, `${slug} must point to canonical live URL ${url}`);
+    const relHref = url.startsWith("https://thewizardnexus.com/") ? url.slice("https://thewizardnexus.com/".length) : url;
+    assert.ok(
+      technologyHtml.includes(`href="${url}"`) || technologyHtml.includes(`href="${relHref}"`),
+      `technology.html fallback must expose ${url} or ${relHref}`,
+    );
   }
+  const techLdMatch = technologyHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(techLdMatch, "technology.html must include CollectionPage JSON-LD");
+  const techLd = JSON.parse(techLdMatch[1]);
+  assert.equal(techLd["@type"], "CollectionPage");
+  assert.equal(techLd.mainEntity?.["@type"], "ItemList");
+  assert.ok(techLd.mainEntity.itemListElement.length >= 24, "technology.html ItemList must cover all TWiN technology products");
   assert.doesNotMatch(JSON.stringify(npmStats), /github\.io/i, "data/npm-stats.json must not reference github.io");
   assert.doesNotMatch(JSON.stringify(projects), /github\.io/i, "data/projects.json must not reference github.io");
   assert.doesNotMatch(technologyHtml, /technology\.html#project-/i, "technology.html must not contain self-referencing #project-* links");
@@ -423,7 +441,9 @@ test("the public nexus uses focused pages while preserving the complete ecosyste
   const technologyNoScript = byName.get("technology.html").match(/<noscript>([\s\S]*?)<\/noscript>/)?.[1] || "";
   assert.doesNotMatch(technologyNoScript, /github\.io/);
   assert.doesNotMatch(technologyNoScript, /github\.com\//);
-  assert.match(technologyNoScript, /href="philosophy\.html"/);
+  assert.match(technologyNoScript, /href="life-first-framework\.html"/);
+  assert.match(technologyNoScript, /href="arcane-os\.html"/);
+  assert.match(technologyNoScript, /href="arcane-os-sdk\.html"/);
   assert.match(technologyNoScript, /href="https:\/\/bosslibraries\.com\/"/);
   assert.match(technologyNoScript, /href="https:\/\/twin-compass\.thewizardnexus\.com\/"/);
   assert.match(technologyNoScript, /href="https:\/\/mystics-and-minds\.thewizardnexus\.com\/"/);
@@ -452,7 +472,7 @@ test("the public nexus uses focused pages while preserving the complete ecosyste
   assert.doesNotMatch(byName.get("practice.html"), /Other parts of the system/);
   assert.match(byName.get("philosophy.html"), /Life and dignity first/);
   assert.match(byName.get("philosophy.html"), /https:\/\/kempo\.thewizardnexus\.com\/philosophy\.html/);
-  assert.match(byName.get("philosophy.html"), /https:\/\/github\.com\/RIAEvangelist\/life-first-framework/);
+  assert.match(byName.get("philosophy.html"), /href="life-first-framework\.html"/);
   assert.match(byName.get("trust.html"), /Morals before/);
   assert.match(byName.get("trust.html"), /Accountability and repair/);
   assert.match(byName.get("trust.html"), /The directory states both dimensions/);
@@ -478,7 +498,7 @@ test("the public nexus uses focused pages while preserving the complete ecosyste
   assert.ok(byName.get("technology.html").indexOf('class="technology-paths"') < byName.get("technology.html").indexOf('class="directory-section technology-directory"'));
   assert.ok(byName.get("technology.html").indexOf('data-project-filter="map"') < byName.get("technology.html").indexOf('data-project-filter="guide"'));
   assert.match(byName.get("index.html"), /TWiN and Zen Sentry are separate organizations/);
-  assert.match(JSON.stringify(await json("data/projects.json")), /assets\/life-first-framework-header\.webp/);
+  assert.match(JSON.stringify(await json("data/projects.json")), /assets\/life-first-framework-hero\.webp/);
   assert.match(byName.get("code.html"), /id="repo-grid"/);
   assert.match(byName.get("code.html"), /Public code remains available without scripts/);
   assert.match(byName.get("signal.html"), /id="npm-chart"/);
@@ -560,7 +580,7 @@ test("the public nexus uses focused pages while preserving the complete ecosyste
   assert.match(script, /project\.pathway === state\.projectFilter/);
   assert.match(script, /project-status/);
   assert.match(script, /image-loaded/);
-  assert.match(script, /project\.repositoryUrl && project\.sourceBoundary === "Public repository"/);
+  assert.doesNotMatch(script, /Inspect repository/, "customer-facing technology cards should not clutter funnels with GitHub source buttons");
   assert.match(script, /class="project-tile-link"/);
   assert.match(script, /data\/repos\.json/);
   assert.match(script, /data\/npm-history\.json/);
@@ -671,27 +691,33 @@ test("the homepage leads software-first above the fold while keeping consulting 
   const [home, technology] = await Promise.all([read("index.html"), read("technology.html")]);
   const mainHtml = home.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] || "";
   const pathways = home.match(/<div class="home-pathway-grid">([\s\S]*?)<\/section>/)?.[1] || "";
-  for (const page of ["technology.html", "practice.html", "work.html"]) assert.ok(pathways.includes(`href="${page}"`));
+  for (const page of ["technology.html", "practice.html", "https://roshi.thewizardnexus.com/"]) assert.ok(pathways.includes(`href="${page}"`));
   assert.doesNotMatch(home, /class="team-preview-portraits"|class="portfolio-project-links"|id="project-grid"/);
   assert.match(home, /The Wizard Nexus(?: LLC)? \(TWiN\)/);
   assert.match(mainHtml, /class="hero-launchpad"[\s\S]*PreCrisis AI[\s\S]*ARCANE OS &amp; SDK[\s\S]*KEMPO-100[\s\S]*BOSS Libraries[\s\S]*Toshokann &amp; Book Studio[\s\S]*Roshi MCP Suite &amp; TWiN’s Bridge/);
   assert.match(mainHtml, /class="home-products"[\s\S]*PreCrisis AI[\s\S]*ARCANE OS &amp; SDK[\s\S]*KEMPO-100 &amp; TWiN Compass[\s\S]*BOSS Libraries[\s\S]*Roshi MCP Suite &amp; TWiN’s Bridge[\s\S]*DBOPFS 1\.0\.0[\s\S]*Toshokann Book Studio/);
   for (const url of [
     "https://precrisis.ai/",
-    "technology.html#project-arcane-os",
+    "https://warrior-spirit-companion.precrisis.ai/",
+    "arcane-os.html",
+    "arcane-os-sdk.html",
     "https://kempo.thewizardnexus.com/",
+    "https://twin-compass.thewizardnexus.com/",
     "https://bosslibraries.com/",
     "https://roshi.thewizardnexus.com/",
     "https://bridge.thewizardnexus.com/",
     "https://dbopfs.thewizardnexus.com/",
+    "https://dbopfs-studio.thewizardnexus.com/",
     "https://toshokann.thewizardnexus.com/",
   ]) assert.ok(mainHtml.includes(`href="${url}"`), `homepage should expose direct product CTA ${url}`);
+  assert.doesNotMatch(mainHtml, /href="technology\.html#project-/i, "homepage must not contain self-anchor fallbacks");
+  assert.doesNotMatch(mainHtml, /href="service-precrisis\.html"/i, "homepage product cards must not push visitors into consulting hours");
+  assert.doesNotMatch(mainHtml, /href="https:\/\/github\.com\//i, "homepage product cards must not push visitors to raw GitHub source");
   assert.doesNotMatch(mainHtml, /github\.io/);
   assert.doesNotMatch(mainHtml, /26 local MCP servers/);
   assert.ok(mainHtml.indexOf('class="hero-launchpad"') < mainHtml.indexOf('class="home-products"'));
   assert.ok(mainHtml.indexOf('class="home-products"') < mainHtml.indexOf('class="home-mission'));
-  assert.ok(mainHtml.indexOf('class="home-products"') < mainHtml.indexOf('href="work.html"'));
-  assert.match(mainHtml, /Optional deployment &amp; advisory support|Secondary to our core software products/i);
+  assert.doesNotMatch(mainHtml, /href="work\.html"/, "homepage main content should focus on self-serve products, dashboards, and bundles rather than contracting");
   assert.match(technology, /class="tech-product-models"[\s\S]*BOSS Libraries[\s\S]*Roshi MCP Suite/);
     assert.match(home, /class="home-zsf-feature"[\s\S]*assets\/zen-sentry-logo\.jpg/);
   assert.ok(home.indexOf('class="home-zsf-feature"') < home.indexOf('practice-dojo home-dojo'));
@@ -724,7 +750,7 @@ test("the rebrand uses approved assets and requested profiles without excluded c
   assert.match(people, /assets\/roshi-portrait\.webp/);
   assert.match(home, /assets\/zen-sentry-logo\.jpg/);
   assert.ok(assets.includes("zen-sentry-logo.jpg"), "missing official Zen Sentry Foundation logo");
-  for (const html of [people, technology, contact]) {
+  for (const html of [people, contact]) {
     assert.match(html, /https:\/\/github\.com\/TheWizardNexus/);
     assert.match(html, /https:\/\/github\.com\/RIAEvangelist/);
   }

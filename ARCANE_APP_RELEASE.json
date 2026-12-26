@@ -18,7 +18,7 @@
       "offlineManifest": "arcane-offline.json",
       "worker": "arcane-sw.js",
       "sdkVersion": "1.0.3",
-      "revision": "e76e70a0-daf7-44d3-866c-055b95492a49"
+      "revision": "3a7def7f-7ae7-4171-94a0-c19f9a1a2555"
     }
   },
   "files": [
@@ -26,11 +26,15 @@
     "404.html",
     "app.js",
     "arcane-offline.json",
+    "arcane-os-sdk.html",
+    "arcane-os.html",
     "arcane-pwa.mjs",
     "arcane-sw.js",
     "arcane.webmanifest",
     "assets/arcane-docs-social.png",
     "assets/arcane-docs-social.webp",
+    "assets/arcane-os-hero.webp",
+    "assets/arcane-os-sdk-hero.webp",
     "assets/arcane-os-sdk-showcase-banner.png",
     "assets/arcane-os-sdk-showcase-banner.webp",
     "assets/astrolabe-readme-header.png",
@@ -61,6 +65,7 @@
     "assets/kempo-ring-background.webp",
     "assets/life-first-framework-header.png",
     "assets/life-first-framework-header.webp",
+    "assets/life-first-framework-hero.webp",
     "assets/life-first-lantern-mark.png",
     "assets/life-first-lantern-mark.webp",
     "assets/mystics-and-minds-banner.png",
@@ -120,6 +125,7 @@
     "ecosystem-diagram.css",
     "ecosystem.html",
     "index.html",
+    "life-first-framework.html",
     "linkedin-signal.html",
     "node_modules/arcane-os/COMMERCIAL-LICENSE.md",
     "node_modules/arcane-os/LICENSE",

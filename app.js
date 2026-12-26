@@ -170,10 +170,7 @@ function renderProjectCard(project) {
   const storeLink = project.storeUrl
     ? `<a class="secondary" href="${escapeHtml(project.storeUrl)}" target="_blank" rel="noopener">Chrome Web Store ↗</a>`
     : "";
-  const repository = project.repositoryUrl && project.sourceBoundary === "Public repository"
-    ? `<a class="secondary" href="${escapeHtml(project.repositoryUrl)}">Inspect repository ↗</a>`
-    : "";
-  const links = [storeLink, repository].filter(Boolean).join("");
+  const links = [storeLink].filter(Boolean).join("");
 
   const mediaBadge = project.slug === "dbopfs"
     ? '<span class="dbopfs-banner-brand" aria-hidden="true"><img class="dbopfs-banner-logo" src="assets/dbopfs-logo.svg" alt=""><span class="dbopfs-banner-name">DBOPFS</span><span class="dbopfs-banner-subtitle">A browser-native database,<br>written in files.</span><span class="dbopfs-banner-signature">THE WIZARD NEXUS</span></span>'

@@ -12,7 +12,8 @@
     "entry": "index.html",
     "strategy": "static",
     "include": [
-      "index.html", "404.html", "technology.html", "ecosystem.html",
+      "index.html", "404.html", "technology.html", "arcane-os.html",
+      "arcane-os-sdk.html", "life-first-framework.html", "ecosystem.html",
       "practice.html", "philosophy.html", "trust.html", "people.html",
       "zen-sentry.html", "zen-sentry-foundation", "work.html",
       "service-strategy.html", "service-programs.html", "service-policy.html",
