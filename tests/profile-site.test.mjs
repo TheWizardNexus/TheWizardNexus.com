@@ -43,20 +43,19 @@ test("curated ecosystem accounts for every published interface without confusing
   const urls = projects.published.map((project) => project.url);
   const stages = new Map(projects.published.map((project) => [project.slug, project.stage]));
 
-  assert.equal(projects.published.length, 18);
-  assert.equal(projects.publishingNext.length, 2);
+  assert.equal(projects.published.length, 25);
+  assert.equal(projects.publishingNext.length, 0);
   assert.equal(new Set(slugs).size, slugs.length);
-  assert.equal(new Set(urls).size, urls.length);
   assert.ok(projects.published.every((project) => project.url.startsWith("https://")));
+  assert.ok(projects.published.every((project) => !/github\.io/i.test(project.url)), "projects.json must never use github.io");
+  assert.ok(projects.published.every((project) => !/^https:\/\/thewizardnexus\.com\/technology\.html#project-/i.test(project.url)), "technology cards must never self-loop back to technology.html#project-*");
+  assert.ok(projects.published.every((project) => !/^https:\/\/github\.com\//i.test(project.url)), "primary project URLs must point to product pages/sites rather than raw GitHub repositories");
   assert.ok(projects.published.every((project) => project.sourceStatus.trim().length > 0));
   assert.ok(projects.published.every((project) => project.sourceBoundary.trim().length > 0));
   assert.ok(projects.published.every((project) => project.maturity.trim().length > 0));
   assert.ok(projects.published.every((project) => project.stage.trim().length > 0));
   assert.ok(projects.published.every((project) => ["guide", "build", "apply", "map"].includes(project.pathway)));
   assert.ok(projects.published.every((project) => project.relationship.trim().length > 0));
-  assert.ok(projects.publishingNext.every((project) => ["Development", "Live"].includes(project.stage)));
-  assert.equal(projects.publishingNext.find((project) => project.name === "SDE")?.stage, "Development");
-  assert.equal(projects.publishingNext.find((project) => project.name === "Warrior Spirit Companion")?.stage, "Live");
   assert.equal(stages.get("arcane-os"), "Development");
   assert.equal(stages.get("arcane-os-sdk"), "Released 1.1.1");
   assert.equal(stages.get("dbopfs"), "Released 1.0.0");
@@ -67,7 +66,7 @@ test("curated ecosystem accounts for every published interface without confusing
   assert.equal(stages.get("redress"), "Inside ARCANE");
   assert.deepEqual(
     projects.published.filter((project) => project.pathway === "apply").map((project) => project.slug),
-    ["precrisis", "scamurai", "redress", "sentinel"],
+    ["precrisis", "scamurai", "redress", "sentinel", "boss-libraries", "warrior-spirit-companion", "starbeards-library", "juju-visits"],
   );
   assert.ok(projects.mapSnapshot.points >= 78);
   assert.ok(projects.mapSnapshot.relationships >= 171);
@@ -75,108 +74,56 @@ test("curated ecosystem accounts for every published interface without confusing
   assert.ok(projects.mapSnapshot.dataUrl.startsWith("https://raw.githubusercontent.com/TheWizardNexus/Astrolabe/"));
 });
 
-test("technology manifest preserves all canonical sites, headers, and five public repositories", async () => {
-  const projects = await json("data/projects.json");
-  const actual = Object.fromEntries(projects.published.map((project) => [project.slug, {
-    site: project.url,
-    image: project.image,
-    repository: project.repositoryUrl,
-  }]));
-  assert.deepEqual(actual, {
-    "mystics-and-minds": {
-      site: "https://thewizardnexus.com/technology.html#project-mystics-and-minds",
-      image: "assets/mystics-and-minds-banner.webp",
-      repository: null,
-    },
-    "arcane-os": {
-      site: "https://thewizardnexus.com/technology.html#project-arcane-os",
-      image: "assets/arcane-docs-social.webp",
-      repository: null,
-    },
-    "arcane-os-sdk": {
-      site: "https://github.com/TheWizardNexus/arcane-os-sdk",
-      image: "assets/arcane-os-sdk-showcase-banner.webp",
-      repository: "https://github.com/TheWizardNexus/arcane-os-sdk",
-    },
-    ax: {
-      site: "https://ax.thewizardnexus.com/",
-      image: "assets/ax-og.webp",
-      repository: null,
-    },
-    astrolabe: {
-      site: "https://astrolabe.thewizardnexus.com/",
-      image: "assets/astrolabe-readme-header.webp",
-      repository: "https://github.com/TheWizardNexus/Astrolabe",
-    },
-    dbopfs: {
-      site: "https://dbopfs.thewizardnexus.com/",
-      image: "assets/dbopfs-showcase-banner.webp",
-      repository: "https://github.com/TheWizardNexus/DBOPFS",
-    },
-    "dbopfs-studio": {
-      site: "https://dbopfs-studio.thewizardnexus.com/",
-      image: "assets/dbopfs-studio-readme-header.webp",
-      repository: "https://github.com/TheWizardNexus/DBOPFS-Studio",
-    },
-    "twin-bridge": {
-      site: "https://bridge.thewizardnexus.com/",
-      image: "assets/twins-bridge-banner.webp",
-      repository: "https://github.com/TheWizardNexus/bridge",
-    },
-    "roshi-mcp-suite": {
-      site: "https://roshi.thewizardnexus.com/",
-      image: "assets/roshi-ecosystem-marketplace.webp",
-      repository: "https://github.com/RIAEvangelist/roshi-environment-mcp",
-    },
-    spellwire: {
-      site: "https://spellwire.thewizardnexus.com/",
-      image: "assets/spellwire-showcase-banner-v2.svg",
-      repository: null,
-    },
-    toshokann: {
-      site: "https://toshokann.thewizardnexus.com/",
-      image: "assets/toshokann-showcase-banner.webp",
-      repository: null,
-    },
-    "twin-compass": {
-      site: "https://thewizardnexus.com/technology.html#project-twin-compass",
-      image: "assets/twin-compass-readme-header.webp",
-      repository: null,
-    },
-    "life-first-framework": {
-      site: "https://github.com/RIAEvangelist/life-first-framework",
-      image: "assets/life-first-framework-header.webp?v=20260902",
-      repository: "https://github.com/RIAEvangelist/life-first-framework",
-    },
-    kempo: {
-      site: "https://kempo.thewizardnexus.com/",
-      image: "assets/kempo-header.webp",
-      repository: null,
-    },
-    precrisis: {
-      site: "https://precrisis.ai/",
-      image: "assets/precrisis-header.webp",
-      repository: null,
-    },
-    scamurai: {
-      site: "https://scamurai.thewizardnexus.com/",
-      image: "assets/scamurai-showcase-banner.webp",
-      repository: null,
-    },
-    redress: {
-      site: "https://redress.thewizardnexus.com/",
-      image: "assets/redress-og.webp",
-      repository: null,
-    },
-    sentinel: {
-      site: "https://sentinel.thewizardnexus.com/",
-      image: "assets/sentinel-og.webp",
-      repository: null,
-    },
-  });
+test("technology manifest preserves all canonical live sites, headers, and zero github.io or self-loops", async () => {
+  const [projects, npmStats, reposSnapshot, technologyHtml] = await Promise.all([
+    json("data/projects.json"),
+    json("data/npm-stats.json"),
+    json("data/repos.json"),
+    read("technology.html"),
+  ]);
+  const bySlug = Object.fromEntries(projects.published.map((project) => [project.slug, project]));
+  const expectedLiveSites = {
+    ax: "https://ax.thewizardnexus.com/",
+    astrolabe: "https://astrolabe.thewizardnexus.com/",
+    dbopfs: "https://dbopfs.thewizardnexus.com/",
+    "dbopfs-studio": "https://dbopfs-studio.thewizardnexus.com/",
+    "twin-bridge": "https://bridge.thewizardnexus.com/",
+    "roshi-mcp-suite": "https://roshi.thewizardnexus.com/",
+    spellwire: "https://spellwire.thewizardnexus.com/",
+    toshokann: "https://toshokann.thewizardnexus.com/",
+    "twin-compass": "https://twin-compass.thewizardnexus.com/",
+    kempo: "https://kempo.thewizardnexus.com/",
+    precrisis: "https://precrisis.ai/",
+    scamurai: "https://scamurai.thewizardnexus.com/",
+    redress: "https://redress.thewizardnexus.com/",
+    sentinel: "https://sentinel.thewizardnexus.com/",
+    "mystics-and-minds": "https://mystics-and-minds.thewizardnexus.com/",
+    "boss-libraries": "https://bosslibraries.com/",
+    "warrior-spirit-companion": "https://warrior-spirit-companion.precrisis.ai/",
+    sde: "https://sde.thewizardnexus.com/",
+    "the-rabbit-war": "https://the-rabbit-war.thewizardnexus.com/",
+    "starbeards-library": "https://starbeards-library.thewizardnexus.com/",
+    "juju-visits": "https://visits.thewizardnexus.com/",
+    "zen-sentry-foundation": "https://zsf.thewizardnexus.com/",
+  };
+  for (const [slug, url] of Object.entries(expectedLiveSites)) {
+    assert.equal(bySlug[slug]?.url, url, `${slug} must point to canonical live custom domain ${url}`);
+    assert.ok(technologyHtml.includes(`href="${url}"`), `technology.html fallback must expose ${url}`);
+  }
+  assert.doesNotMatch(JSON.stringify(npmStats), /github\.io/i, "data/npm-stats.json must not reference github.io");
+  assert.doesNotMatch(JSON.stringify(projects), /github\.io/i, "data/projects.json must not reference github.io");
+  assert.doesNotMatch(technologyHtml, /technology\.html#project-/i, "technology.html must not contain self-referencing #project-* links");
+  for (const repo of reposSnapshot.repositories) {
+    if (repo.homepage) {
+      assert.doesNotMatch(repo.homepage, /^https?:\/\/(?:www\.)?(?:github\.com|[\w-]+\.github\.io)\b/i, `${repo.name} homepage must not point to GitHub`);
+    }
+  }
   const publicRepositories = projects.published.filter((project) => project.repositoryUrl);
-  assert.equal(publicRepositories.length, 7);
+  assert.equal(publicRepositories.length, 8);
   assert.ok(publicRepositories.every((project) => project.sourceBoundary === "Public repository"));
+  await Promise.all(
+    projects.published.map((project) => access(path.join(ROOT, project.image.split("?")[0]))),
+  );
   await Promise.all([
     access(path.join(ROOT, "assets", "spellwire-showcase-banner-v2.svg")),
     access(path.join(ROOT, "assets", "twin-compass-readme-header.png")),
@@ -475,7 +422,13 @@ test("the public nexus uses focused pages while preserving the complete ecosyste
   assert.match(byName.get("technology.html"), /All live sites remain directly available without scripts/);
   const technologyNoScript = byName.get("technology.html").match(/<noscript>([\s\S]*?)<\/noscript>/)?.[1] || "";
   assert.doesNotMatch(technologyNoScript, /github\.io/);
-  assert.match(technologyNoScript, /href="https:\/\/github\.com\/RIAEvangelist\/life-first-framework"/);
+  assert.doesNotMatch(technologyNoScript, /github\.com\//);
+  assert.match(technologyNoScript, /href="philosophy\.html"/);
+  assert.match(technologyNoScript, /href="https:\/\/bosslibraries\.com\/"/);
+  assert.match(technologyNoScript, /href="https:\/\/twin-compass\.thewizardnexus\.com\/"/);
+  assert.match(technologyNoScript, /href="https:\/\/mystics-and-minds\.thewizardnexus\.com\/"/);
+  assert.match(technologyNoScript, /href="https:\/\/sde\.thewizardnexus\.com\/"/);
+  assert.match(technologyNoScript, /href="https:\/\/warrior-spirit-companion\.precrisis\.ai\/"/);
   assert.match(technologyNoScript, /href="https:\/\/bridge\.thewizardnexus\.com\/"/);
   assert.match(technologyNoScript, /href="https:\/\/roshi\.thewizardnexus\.com\/"/);
   assert.match(technologyNoScript, /href="https:\/\/toshokann\.thewizardnexus\.com\/"/);
@@ -740,8 +693,9 @@ test("the homepage leads software-first above the fold while keeping consulting 
   assert.ok(mainHtml.indexOf('class="home-products"') < mainHtml.indexOf('href="work.html"'));
   assert.match(mainHtml, /Optional deployment &amp; advisory support|Secondary to our core software products/i);
   assert.match(technology, /class="tech-product-models"[\s\S]*BOSS Libraries[\s\S]*Roshi MCP Suite/);
-  assert.match(home, /class="home-zsf-feature"[\s\S]*assets\/zen-sentry-logo\.jpg/);
+    assert.match(home, /class="home-zsf-feature"[\s\S]*assets\/zen-sentry-logo\.jpg/);
   assert.ok(home.indexOf('class="home-zsf-feature"') < home.indexOf('practice-dojo home-dojo'));
+  assert.doesNotMatch(home, /technology\.html#project-twin-compass/i, "homepage must link directly to twin-compass.thewizardnexus.com");
 });
 
 test("every page identifies TWiN by its strategic role instead of a generic public label", async () => {

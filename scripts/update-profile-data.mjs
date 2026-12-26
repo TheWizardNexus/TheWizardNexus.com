@@ -23,10 +23,12 @@ const PERIODS = [
 
 const curatedHomepages = new Map([
   ["Astrolabe", "https://astrolabe.thewizardnexus.com/"],
-  ["arcane-os-sdk", "https://github.com/TheWizardNexus/arcane-os-sdk"],
+  ["arcane-os-sdk", null],
   ["bridge", "https://bridge.thewizardnexus.com/"],
   ["DBOPFS", "https://dbopfs.thewizardnexus.com/"],
   ["DBOPFS-Studio", "https://dbopfs-studio.thewizardnexus.com/"],
+  ["KEMPO-Public-Scores", "https://kempo.thewizardnexus.com/"],
+  ["SpellWire-Public-Message-Repo", "https://spellwire.thewizardnexus.com/"],
   ["TheWizardNexus", "https://thewizardnexus.com/"],
   ["TheWizardNexus.com", "https://thewizardnexus.com/"],
   ["Zen-Sentry-Foundation", "https://zsf.thewizardnexus.com/"],
@@ -165,11 +167,20 @@ function normalizeRepositoryUrl(value) {
     : normalized;
 }
 
+function sanitizePublicSiteUrl(url, curatedOverride) {
+  if (curatedOverride !== undefined) return curatedOverride;
+  if (!url) return null;
+  if (/^https?:\/\/(?:www\.)?(?:github\.com|[\w-]+\.github\.io)\b/i.test(url)) return null;
+  return url;
+}
+
 function packageLinks(pkg) {
+  const repoUrl = normalizeRepositoryUrl(pkg.links?.repository);
+  const curated = curatedHomepages.get(pkg.name) || (pkg.name === "dbopfs" ? "https://dbopfs.thewizardnexus.com/" : undefined);
   return {
     npm: pkg.links?.npm || `https://www.npmjs.com/package/${encodeURIComponent(pkg.name)}`,
-    repository: normalizeRepositoryUrl(pkg.links?.repository),
-    homepage: pkg.links?.homepage || null,
+    repository: repoUrl,
+    homepage: sanitizePublicSiteUrl(pkg.links?.homepage || null, curated),
   };
 }
 
@@ -474,7 +485,7 @@ const repositories = githubRepos.filter((repo) => !EXCLUDED_REPOSITORIES.has(rep
   description: repo.description?.replaceAll(" — ", ": "),
   explanation: repositoryExplanation(repo),
   url: repo.html_url,
-  homepage: curatedHomepages.get(repo.name) || repo.homepage || null,
+  homepage: sanitizePublicSiteUrl(repo.homepage || null, curatedHomepages.has(repo.name) ? curatedHomepages.get(repo.name) : undefined),
   language: repo.language || "Unclassified",
   stars: repo.stargazers_count,
   forks: repo.forks_count,

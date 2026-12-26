@@ -200,7 +200,7 @@ function renderProjectCard(project) {
     </article>`;
 }
 
-const projectDisplayOrder = ["ax","astrolabe","arcane-os","arcane-os-sdk","twin-bridge","roshi-mcp-suite","precrisis","twin-compass","kempo","life-first-framework","toshokann","spellwire","scamurai","dbopfs","dbopfs-studio","redress","sentinel","mystics-and-minds"];
+const projectDisplayOrder = ["ax","astrolabe","arcane-os","arcane-os-sdk","twin-bridge","roshi-mcp-suite","precrisis","boss-libraries","warrior-spirit-companion","twin-compass","kempo","life-first-framework","toshokann","sde","spellwire","scamurai","dbopfs","dbopfs-studio","redress","sentinel","zen-sentry-foundation","starbeards-library","the-rabbit-war","juju-visits","mystics-and-minds"];
 
 function renderProjects() {
   const grid = document.querySelector("#project-grid");
@@ -302,7 +302,8 @@ function renderRepositories() {
   }
 
   grid.innerHTML = filtered.map((repo) => {
-    const homepage = repo.homepage ? `<a href="${escapeHtml(repo.homepage)}">Open live site ↗</a>` : "";
+    const hasCustomHomepage = Boolean(repo.homepage) && !/^https?:\/\/(?:www\.)?(?:github\.com|[\w-]+\.github\.io)\b/i.test(repo.homepage);
+    const homepage = hasCustomHomepage ? `<a href="${escapeHtml(repo.homepage)}">Open live site ↗</a>` : "";
     const flags = [repo.fork ? "Fork" : "Non-fork", repo.archived ? "Archived" : null].filter(Boolean).join(" · ");
     return `<article class="repo-card">
       <div class="card-kicker"><span>${escapeHtml(flags)}</span><span>Updated ${escapeHtml(formatDate(repo.updatedAt.slice(0, 10)))}</span></div>
