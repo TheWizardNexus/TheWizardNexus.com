@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-29T06:41:59.993Z",
+  "generatedAt": "2026-12-30T06:42:26.219Z",
   "maintainer": "thewizardnexus",
   "source": {
     "registry": "https://registry.npmjs.org/-/v1/search?text=maintainer%3Athewizardnexus&size=250",
@@ -17,24 +17,24 @@
   "periods": {
     "week": {
       "label": "Weekly",
-      "start": "2026-12-21",
-      "end": "2026-12-27"
+      "start": "2026-12-22",
+      "end": "2026-12-28"
     },
     "month": {
       "label": "Monthly",
-      "start": "2026-11-28",
-      "end": "2026-12-27"
+      "start": "2026-11-29",
+      "end": "2026-12-28"
     },
     "year": {
       "label": "Yearly",
-      "start": "2025-12-28",
-      "end": "2026-12-27"
+      "start": "2025-12-29",
+      "end": "2026-12-28"
     }
   },
   "totals": {
-    "week": 4,
-    "month": 26,
-    "year": 229
+    "week": 6,
+    "month": 28,
+    "year": 231
   },
   "packages": [
     {
@@ -61,16 +61,12 @@
         "homepage": "https://dbopfs.thewizardnexus.com/"
       },
       "downloads": {
-        "week": 4,
-        "month": 26,
-        "year": 229
+        "week": 6,
+        "month": 28,
+        "year": 231
       },
       "series": {
         "week": [
-          {
-            "day": "2026-12-21",
-            "downloads": 0
-          },
           {
             "day": "2026-12-22",
             "downloads": 0
@@ -94,13 +90,13 @@
           {
             "day": "2026-12-27",
             "downloads": 2
+          },
+          {
+            "day": "2026-12-28",
+            "downloads": 2
           }
         ],
         "month": [
-          {
-            "day": "2026-11-28",
-            "downloads": 0
-          },
           {
             "day": "2026-11-29",
             "downloads": 0
@@ -216,13 +212,13 @@
           {
             "day": "2026-12-27",
             "downloads": 2
+          },
+          {
+            "day": "2026-12-28",
+            "downloads": 2
           }
         ],
         "year": [
-          {
-            "day": "2025-12-28",
-            "downloads": 0
-          },
           {
             "day": "2025-12-29",
             "downloads": 0
@@ -1677,6 +1673,10 @@
           },
           {
             "day": "2026-12-27",
+            "downloads": 2
+          },
+          {
+            "day": "2026-12-28",
             "downloads": 2
           }
         ]
