@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T06:39:50.460Z",
+  "generatedAt": "2026-12-31T06:42:54.831Z",
   "source": {
     "profile": "https://api.github.com/users/TheWizardNexus",
     "repositories": "https://api.github.com/users/TheWizardNexus/repos?per_page=100&type=owner"
@@ -15,13 +15,33 @@
     "following": 0
   },
   "counts": {
-    "total": 12,
-    "original": 12,
+    "total": 13,
+    "original": 13,
     "forks": 0,
     "archived": 0,
     "stars": 4
   },
   "repositories": [
+    {
+      "name": "bridge-field-guide",
+      "fullName": "TheWizardNexus/bridge-field-guide",
+      "description": "BRIDGE Field Guide & Evidence Hub: mobile-first clinical resource hub supporting The Sky That Asks Back and the BRIDGE framework (The Wizard Nexus).",
+      "explanation": "BRIDGE Field Guide & Evidence Hub: mobile-first clinical resource hub supporting The Sky That Asks Back and the BRIDGE framework (The Wizard Nexus).",
+      "url": "https://github.com/TheWizardNexus/bridge-field-guide",
+      "homepage": null,
+      "language": "HTML",
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "watchers": 0,
+      "archived": false,
+      "disabled": false,
+      "fork": false,
+      "topics": [],
+      "license": null,
+      "createdAt": "2026-12-29T21:59:46Z",
+      "updatedAt": "2026-12-29T22:02:18Z"
+    },
     {
       "name": "twin-arcane",
       "fullName": "TheWizardNexus/twin-arcane",
@@ -107,7 +127,7 @@
       "description": "sdk for building apps for Acane OS",
       "explanation": "A standalone SDK and CLI for building, testing, packaging, and managing Arcane applications inside or outside ARCANE OS.",
       "url": "https://github.com/TheWizardNexus/arcane-os-sdk",
-      "homepage": "https://github.com/TheWizardNexus/arcane-os-sdk",
+      "homepage": "https://arcane-os-sdk.thewizardnexus.com/",
       "language": "JavaScript",
       "stars": 0,
       "forks": 0,
@@ -167,7 +187,7 @@
       "description": "TWiN public SpellWire Message Repo",
       "explanation": "TWiN public SpellWire Message Repo",
       "url": "https://github.com/TheWizardNexus/SpellWire-Public-Message-Repo",
-      "homepage": null,
+      "homepage": "https://spellwire.thewizardnexus.com/",
       "language": "Unclassified",
       "stars": 0,
       "forks": 0,
@@ -187,7 +207,7 @@
       "description": "Public Scores for Models That Have Completed the KEMPO Morals and Ethics assessment exam ",
       "explanation": "Public Scores for Models That Have Completed the KEMPO Morals and Ethics assessment exam",
       "url": "https://github.com/TheWizardNexus/KEMPO-Public-Scores",
-      "homepage": null,
+      "homepage": "https://kempo.thewizardnexus.com/",
       "language": "Unclassified",
       "stars": 0,
       "forks": 0,

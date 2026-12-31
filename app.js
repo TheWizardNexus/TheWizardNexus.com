@@ -170,10 +170,7 @@ function renderProjectCard(project) {
   const storeLink = project.storeUrl
     ? `<a class="secondary" href="${escapeHtml(project.storeUrl)}" target="_blank" rel="noopener">Chrome Web Store ↗</a>`
     : "";
-  const repository = project.repositoryUrl && project.sourceBoundary === "Public repository"
-    ? `<a class="secondary" href="${escapeHtml(project.repositoryUrl)}">Inspect repository ↗</a>`
-    : "";
-  const links = [storeLink, repository].filter(Boolean).join("");
+  const links = [storeLink].filter(Boolean).join("");
 
   const mediaBadge = project.slug === "dbopfs"
     ? '<span class="dbopfs-banner-brand" aria-hidden="true"><img class="dbopfs-banner-logo" src="assets/dbopfs-logo.svg" alt=""><span class="dbopfs-banner-name">DBOPFS</span><span class="dbopfs-banner-subtitle">A browser-native database,<br>written in files.</span><span class="dbopfs-banner-signature">THE WIZARD NEXUS</span></span>'
@@ -200,7 +197,7 @@ function renderProjectCard(project) {
     </article>`;
 }
 
-const projectDisplayOrder = ["ax","astrolabe","arcane-os","arcane-os-sdk","twin-bridge","roshi-mcp-suite","precrisis","twin-compass","kempo","life-first-framework","toshokann","spellwire","scamurai","dbopfs","dbopfs-studio","redress","sentinel","mystics-and-minds"];
+const projectDisplayOrder = ["ax","astrolabe","arcane-os","arcane-os-sdk","twin-bridge","roshi-mcp-suite","precrisis","boss-libraries","warrior-spirit-companion","twin-compass","kempo","life-first-framework","toshokann","sde","spellwire","scamurai","dbopfs","dbopfs-studio","redress","sentinel","zen-sentry-foundation","starbeards-library","starbeards-coloring","the-rabbit-war","mystics-and-minds"];
 
 function renderProjects() {
   const grid = document.querySelector("#project-grid");
@@ -302,7 +299,8 @@ function renderRepositories() {
   }
 
   grid.innerHTML = filtered.map((repo) => {
-    const homepage = repo.homepage ? `<a href="${escapeHtml(repo.homepage)}">Open live site ↗</a>` : "";
+    const hasCustomHomepage = Boolean(repo.homepage) && !/^https?:\/\/(?:www\.)?(?:github\.com|[\w-]+\.github\.io)\b/i.test(repo.homepage);
+    const homepage = hasCustomHomepage ? `<a href="${escapeHtml(repo.homepage)}">Open live site ↗</a>` : "";
     const flags = [repo.fork ? "Fork" : "Non-fork", repo.archived ? "Archived" : null].filter(Boolean).join(" · ");
     return `<article class="repo-card">
       <div class="card-kicker"><span>${escapeHtml(flags)}</span><span>Updated ${escapeHtml(formatDate(repo.updatedAt.slice(0, 10)))}</span></div>
@@ -735,8 +733,51 @@ function initializeBackToTop() {
   updateBackToTop();
 }
 
+function initializeCatalogFinderWidget() {
+  if (typeof document === "undefined" || window.__TWIN_CATALOG_FINDER_LOADED__) return;
+  const host = window.location.hostname;
+  const isLocal = host === "127.0.0.1" || host === "localhost";
+  const sameOriginCandidate = host === "thewizardnexus.com" || host === "www.thewizardnexus.com" || isLocal;
+  const bases = sameOriginCandidate
+    ? [window.location.origin, "https://api.thewizardnexus.com"]
+    : ["https://api.thewizardnexus.com"];
+
+  const probe = async () => {
+    for (const base of bases) {
+      if (isLocal && base !== window.location.origin) continue;
+      try {
+        const res = await fetch(`${base}/__twin/catalog-finder/widget.js`, {
+          method: "HEAD",
+          mode: base === window.location.origin ? "same-origin" : "cors"
+        });
+        if (!res.ok) continue;
+        if (!document.querySelector('link[data-twin-catalog-finder-css]')) {
+          const link = document.createElement("link");
+          link.rel = "stylesheet";
+          link.href = `${base}/__twin/catalog-finder/widget.css`;
+          link.setAttribute("data-twin-catalog-finder-css", "true");
+          document.head.appendChild(link);
+        }
+        if (!document.querySelector('script[data-twin-catalog-finder-js]')) {
+          const script = document.createElement("script");
+          script.defer = true;
+          script.src = `${base}/__twin/catalog-finder/widget.js`;
+          script.setAttribute("data-catalog-finder-api", base);
+          script.setAttribute("data-twin-catalog-finder-js", "true");
+          document.body.appendChild(script);
+        }
+        return;
+      } catch {
+        // Offline or server not yet updated — stay silent with zero console errors
+      }
+    }
+  };
+  void probe();
+}
+
 function initialize() {
   initializeBackToTop();
+  initializeCatalogFinderWidget();
   initializeConstellationSky();
   for (const year of document.querySelectorAll("[data-current-year]")) year.textContent = String(new Date().getFullYear());
   markCurrentPage();

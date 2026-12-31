@@ -19,8 +19,8 @@
 
 <!-- profile-telemetry-counts:start -->
 <p align="center">
-  <strong>18 published project sites · 89 mapped ecosystem points · 214 relationships · 12 public repositories</strong><br>
-  <sub><strong>227 official npm range downloads</strong> from January 1, 2026 through December 24, 2026 · npm-stat is an optional comparison only</sub><br>
+  <strong>25 published project sites · 89 mapped ecosystem points · 214 relationships · 13 public repositories</strong><br>
+  <sub><strong>231 official npm range downloads</strong> from January 1, 2026 through December 29, 2026 · npm-stat is an optional comparison only</sub><br>
   <a href="https://thewizardnexus.com/technology.html"><strong>Navigate the live TWiN technology directory →</strong></a>
 </p>
 <!-- profile-telemetry-counts:end -->
@@ -89,7 +89,7 @@ A public interface does not automatically mean public source, production readine
 
 ## This repository
 
-This repository is the plain HTML, CSS, and JavaScript source for **TheWizardNexus.com**, using **Arcane SDK** (currently locked at `arcane-os@1.0.3` in `package-lock.json`, providing page-local PWA install auto-fade) for its shared runtime, theme, installation, offline pages, DBOPFS storage, and mail integration. It publishes the selected browser package to GitHub Pages from `main` through [the Pages workflow](.github/workflows/profile-site.yml). The public, one-time Polar service-hour catalog is recorded in [`data/service-products.json`](data/service-products.json); it contains public product, price, and checkout link identifiers only—never secret keys.
+This repository is the plain HTML, CSS, and JavaScript source for **TheWizardNexus.com**, using **Arcane SDK** (currently locked at `arcane-os@1.0.3` in `package-lock.json`, providing page-local PWA install auto-fade) for its shared runtime, theme, installation, offline pages, DBOPFS storage, and mail integration. It publishes the selected browser package to GitHub Pages from `main` through [the Pages workflow](.github/workflows/profile-site.yml). The public self-serve signed desktop dashboard catalog metadata is recorded in [`data/service-products.json`](data/service-products.json); it contains public product routing metadata only—never secret keys or hourly service-hour links.
 
 During development, `package.json` declares `"arcane-os": "latest"`. Retain `package-lock.json` as the record of the resolved SDK and dependency tree. An exact SDK declaration begins only when Roshi explicitly designates this application as a production build.
 
