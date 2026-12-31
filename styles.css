@@ -2615,3 +2615,240 @@ html-import[data-arcane-pwa-install] {
   line-height: 1.55;
   color: #bed2dd;
 }
+
+/* PreCrisis 4-Layer Onion Super White-Label Architecture & 7 Vertical Editions */
+.precrisis-verticals-band {
+  width: var(--shell);
+  margin: 0 auto var(--section-space-tight);
+  padding: clamp(1.5rem, 3vw, 2.35rem);
+  border: 1px solid var(--line-strong);
+  border-top: 3px solid var(--teal);
+  border-radius: var(--radius);
+  background: linear-gradient(145deg, rgba(23, 52, 84, 0.24), rgba(8, 15, 27, 0.94));
+  box-shadow: var(--shadow);
+}
+.precrisis-band-header {
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.precrisis-band-header h2 {
+  font-size: clamp(1.75rem, 3vw, 2.55rem);
+  margin-bottom: 0;
+}
+.precrisis-band-header > p {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.onion-architecture-panel {
+  padding: 1.35rem;
+  border: 1px solid rgba(117, 169, 242, 0.32);
+  border-radius: 0.85rem;
+  background: rgba(6, 14, 26, 0.86);
+}
+.onion-panel-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.5rem;
+  margin-bottom: 1.15rem;
+}
+.onion-panel-top h3 {
+  margin: 0.35rem 0 0;
+  font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+  line-height: 1.2;
+}
+.onion-powered-badge {
+  margin: 0;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid rgba(223, 195, 124, 0.45);
+  border-radius: 999px;
+  background: rgba(223, 195, 124, 0.1);
+  color: var(--brass);
+  font: 700 0.875rem/1.4 var(--sans);
+}
+.onion-powered-badge a {
+  color: var(--teal);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.onion-architecture-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.onion-layer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 1.1rem;
+  border: 1px solid var(--line-strong);
+  border-top: 3px solid var(--teal);
+  border-radius: 0.75rem;
+  background: linear-gradient(155deg, rgba(16, 30, 50, 0.92), rgba(8, 15, 27, 0.96));
+}
+.onion-layer-1 { border-top-color: rgb(223, 195, 124); }
+.onion-layer-2 { border-top-color: rgb(101, 191, 231); }
+.onion-layer-3 { border-top-color: rgb(101, 231, 174); }
+.onion-layer-4 { border-top-color: rgb(143, 145, 255); }
+.onion-layer-num {
+  color: var(--brass);
+  font: 700 0.875rem/1.35 var(--mono);
+  letter-spacing: 0.05em;
+}
+.onion-layer h4 {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.onion-layer p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+.onion-layer code {
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  color: var(--teal);
+}
+.onion-layer-meta {
+  margin-top: auto;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--line);
+  color: var(--quiet);
+  font: 650 0.875rem/1.4 var(--mono);
+}
+.precrisis-band-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+.verticals-subhead {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: end;
+  gap: 1.25rem;
+  margin: 1.75rem 0 1.15rem;
+}
+.verticals-subhead h3 {
+  margin: 0.35rem 0 0;
+  font-size: clamp(1.35rem, 2.3vw, 1.85rem);
+  line-height: 1.2;
+}
+.verticals-subhead > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+.precrisis-verticals-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.vertical-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1.25rem;
+  border: 1px solid var(--line-strong);
+  border-top: 3px solid var(--teal);
+  border-radius: 0.85rem;
+  background: linear-gradient(145deg, rgba(16, 30, 50, 0.9), rgba(8, 15, 27, 0.96));
+}
+.vertical-card.capstone {
+  border-color: rgba(223, 195, 124, 0.55);
+  border-top: 4px solid var(--brass);
+  background: linear-gradient(145deg, rgba(44, 38, 22, 0.32), rgba(8, 15, 27, 0.96));
+}
+.vertical-card .card-kicker {
+  margin-bottom: 0;
+}
+.vertical-card h3,
+.vertical-card h4 {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.25;
+}
+.vertical-card h3 a,
+.vertical-card h4 a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: rgba(117, 169, 242, 0.45);
+  text-underline-offset: 0.18em;
+}
+.vertical-card h3 a:hover,
+.vertical-card h4 a:hover {
+  color: var(--teal);
+  text-decoration-color: var(--teal);
+}
+.vertical-domain {
+  margin: 0;
+  color: var(--brass);
+  font: 600 0.875rem/1.4 var(--sans);
+}
+.vertical-value-list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0.25rem 0 0;
+}
+.vertical-value-list > div {
+  padding-top: 0.45rem;
+  border-top: 1px solid rgba(156, 184, 220, 0.14);
+}
+.vertical-value-list dt {
+  color: var(--teal);
+  font: 700 0.875rem/1.35 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.vertical-value-list dd {
+  margin: 0.18rem 0 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.52;
+}
+.vertical-card > p:not([class]) {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+.vertical-card .product-card-actions {
+  margin-top: auto;
+  padding-top: 0.65rem;
+}
+.service-why a {
+  color: var(--teal);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+@media (max-width: 72rem) {
+  .onion-architecture-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 58rem) {
+  .onion-architecture-grid,
+  .verticals-subhead,
+  .precrisis-verticals-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 38rem) {
+  .precrisis-verticals-band,
+  .onion-architecture-panel {
+    padding: 1rem;
+  }
+  .precrisis-band-actions .button {
+    width: 100%;
+    min-height: 2.75rem;
+  }
+}
