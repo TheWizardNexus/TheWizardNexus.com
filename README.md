@@ -20,7 +20,7 @@
 <!-- profile-telemetry-counts:start -->
 <p align="center">
   <strong>25 published project sites · 98 mapped ecosystem points · 255 relationships · 13 public repositories</strong><br>
-  <sub><strong>231 official npm range downloads</strong> from January 1, 2026 through December 30, 2026 · npm-stat is an optional comparison only</sub><br>
+  <sub><strong>231 official npm range downloads</strong> from January 1, 2026 through December 31, 2026 · npm-stat is an optional comparison only</sub><br>
   <a href="https://thewizardnexus.com/technology.html"><strong>Navigate the live TWiN technology directory →</strong></a>
 </p>
 <!-- profile-telemetry-counts:end -->
